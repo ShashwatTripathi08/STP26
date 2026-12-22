@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 
 interface SmoothScrollActions {
   scrollToTop: (smooth: boolean) => void
+  setLocked: (locked: boolean) => void
 }
 
 export function useSmoothScroll(): SmoothScrollActions {
@@ -13,5 +14,9 @@ export function useSmoothScroll(): SmoothScrollActions {
     window.scrollTo(0, 0)
   }, [])
 
-  return { scrollToTop }
+  const setLocked = useCallback((locked: boolean): void => {
+    document.documentElement.style.overflow = locked ? 'hidden' : ''
+  }, [])
+
+  return { scrollToTop, setLocked }
 }

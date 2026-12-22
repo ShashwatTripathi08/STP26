@@ -24,6 +24,7 @@ export interface ProjectItem {
   index: string
   slug: ProjectSlug
   title: string
+  shortTitle: string
   tagline: string
   category: ProjectCategory
   year: string

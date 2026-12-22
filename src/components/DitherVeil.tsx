@@ -1,12 +1,15 @@
 import { Suspense, lazy } from 'react'
 import type { ReactElement } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { useTheme } from '../../context/ThemeContext'
-import { useNearViewport } from '../../hooks/useNearViewport'
-import { usePointerFine } from '../../hooks/usePointerFine'
-import { PortraitFallback, useImageStatus } from '../../lib/imageTools'
+import { useTheme } from '../context/ThemeContext'
+import { useNearViewport } from '../hooks/useNearViewport'
+import { usePointerFine } from '../hooks/usePointerFine'
+import { PortraitFallback, useFlattenedImage } from '../lib/imageTools'
 
-const VendorDitherVeil = lazy(() => import('../../vendor/DitherVeil'))
+const VendorDitherVeil = lazy(() => import('../vendor/DitherVeil'))
+
+const DARK = '#161616'
+const LIGHT = '#E8E8E6'
 
 export interface DitherVeilProps {
   src: string
@@ -23,12 +26,13 @@ export function DitherVeil({
   revealRadius = 190,
   className = '',
 }: DitherVeilProps): ReactElement {
-  const { palette } = useTheme()
+  const { isInk, palette } = useTheme()
   const reduceMotion = useReducedMotion()
   const pointerFine = usePointerFine()
-  const status = useImageStatus(src)
   const { ref, near } = useNearViewport<HTMLDivElement>('120px')
-  const live = status === 'ready' && near && !reduceMotion
+  const flatten = isInk ? '#000000' : '#FFFFFF'
+  const { url, status } = useFlattenedImage(src, flatten)
+  const live = status === 'ready' && url !== null && near && !reduceMotion
   const fallback = <PortraitFallback src={src} alt={alt} status={status} />
 
   return (
@@ -39,17 +43,18 @@ export function DitherVeil({
       data-cursor="view"
       data-cursor-label="Look"
       className={'relative overflow-hidden ' + className}
+      style={{ backgroundColor: palette.paper }}
     >
-      {live ? (
+      {live && url ? (
         <Suspense fallback={fallback}>
           <VendorDitherVeil
-            src={src}
+            src={url}
             fit="cover"
             pattern="bayer"
             palette="duotone"
             pixelSize={pointerFine ? pixelSize : pixelSize + 1}
-            inkColor={palette.ink}
-            paperColor={palette.paper}
+            inkColor={isInk ? DARK : palette.ink}
+            paperColor={isInk ? LIGHT : palette.paper}
             contrast={1.1}
             revealRadius={pointerFine ? revealRadius : 130}
             softness={0.6}

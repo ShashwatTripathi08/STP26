@@ -43,10 +43,22 @@ export const SOCIAL_LINKS: SocialLinks = {
 }
 
 export const PORTRAIT_ASSETS: PortraitAssets = {
-  primary: '/assets/portrait-1.jpg',
-  secondary: '/assets/portrait-2.jpg',
+  primary: '/assets/portrait-1.png',
+  secondary: '/assets/portrait-2.png',
   primarySourceLink: 'https://photos.app.goo.gl/D2Jzb1ZWGwCqB5i29',
   secondarySourceLink: 'https://photos.app.goo.gl/8Nqf8mxT1puVB5YN9',
+}
+
+export const SITE_TITLE = 'Shashwat Tripathi — Computer Engineering Student & Web Builder'
+
+export const HERO_COPY = {
+  eyebrow: 'Portfolio · 2026-27',
+  role: 'Computer Engineering · AI & ML',
+  intro:
+    "I'm a Computer Engineering student in Mumbai. I'm learning AI and ML, and I like building web interfaces that feel smooth and quiet.",
+  primaryCta: 'See the work',
+  secondaryCta: 'Say hello',
+  portraitAlt: 'Shashwat looking over his shoulder from a desk piled with notes',
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -54,6 +66,7 @@ export const PROJECTS: ProjectItem[] = [
     index: '01',
     slug: 'tcet-iste-webapp',
     title: 'TCET-ISTE Web App',
+    shortTitle: 'Chapter Web App',
     tagline: "The student chapter's official website, written from its real brochure.",
     category: 'Web App',
     year: '2026',
@@ -80,16 +93,17 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Placeholder text', value: '0' },
     ],
     primaryLanguage: 'JavaScript',
-    repoName: 'ShashwatTripathi08',
-    repoUrl: 'https://github.com/ShashwatTripathi08',
-    repoVerified: false,
-    liveUrl: null,
+    repoName: 'iste-webapp',
+    repoUrl: 'https://github.com/ShashwatTripathi08/iste-webapp',
+    repoVerified: true,
+    liveUrl: 'https://iste-webappv2.vercel.app/',
     imageSrc: '/assets/projects/tcet-iste-webapp.jpg',
   },
   {
     index: '02',
     slug: 'bol-khata',
     title: 'Bol Khata',
+    shortTitle: 'Bol Khata',
     tagline: 'Say the entry out loud in Hinglish and the ledger updates itself.',
     category: 'Voice Utility',
     year: '2026',
@@ -120,13 +134,14 @@ export const PROJECTS: ProjectItem[] = [
     repoName: 'BolKhata_Hackathon_Project2',
     repoUrl: 'https://github.com/ShashwatTripathi08/BolKhata_Hackathon_Project2',
     repoVerified: true,
-    liveUrl: null,
+    liveUrl: 'https://shashwattripathi08.github.io/BolKhata_Hackathon_Project2/',
     imageSrc: '/assets/projects/bol-khata.jpg',
   },
   {
     index: '03',
     slug: 'heisenbug-ai',
     title: 'Heisenbug AI',
+    shortTitle: 'Heisenbug AI',
     tagline: 'Hand it a messy scan and get a clean, searchable cheat sheet back.',
     category: 'Agentic AI',
     year: '2026',
@@ -163,6 +178,7 @@ export const PROJECTS: ProjectItem[] = [
     index: '04',
     slug: 'this-portfolio',
     title: 'This Portfolio',
+    shortTitle: 'This Portfolio',
     tagline: 'The site you are on, built in paper and ink.',
     category: 'Meta Build',
     year: '2026',
@@ -194,39 +210,6 @@ export const PROJECTS: ProjectItem[] = [
     repoVerified: true,
     liveUrl: null,
     imageSrc: '/assets/projects/this-portfolio.jpg',
-  },
-  {
-    index: '05',
-    slug: 'overhead-watertank-sim',
-    title: 'Overhead Water Tank Simulator',
-    tagline: 'An overhead tank on a framed structure, running in a single HTML file.',
-    category: 'Simulation',
-    year: '2026',
-    role: 'Development',
-    status: 'Shipped',
-    accent: 'var(--build-sim)',
-    accentSoft: 'var(--build-sim-soft)',
-    summary:
-      'A browser simulation of an overhead water tank supported by a framed structure, made for an Engineering Mechanics innovative exam.',
-    story: [
-      'The topic was an overhead water tank on a framed structure, which I picked up for my Engineering Mechanics innovative exam.',
-      'The simulation is one index.html file with no build step, so it opens in any browser.',
-    ],
-    highlights: [
-      'Single index.html with nothing to install',
-      'Built around an overhead tank on a framed structure',
-    ],
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    metrics: [
-      { label: 'Source files', value: '1' },
-      { label: 'Install steps', value: '0' },
-    ],
-    primaryLanguage: 'HTML',
-    repoName: 'IE_EM_Overhead_Watertank_Sim',
-    repoUrl: 'https://github.com/ShashwatTripathi08/IE_EM_Overhead_Watertank_Sim',
-    repoVerified: true,
-    liveUrl: null,
-    imageSrc: '/assets/projects/overhead-watertank-sim.jpg',
   },
 ]
 
@@ -362,16 +345,6 @@ export const CAROUSEL_PLATES: CarouselPlate[] = [
     accent: 'var(--build-meta)',
     projectSlug: 'this-portfolio',
     imageSrc: '/assets/projects/this-portfolio.jpg',
-  },
-  {
-    id: 'plate-watertank',
-    index: '05',
-    title: 'Overhead Water Tank Simulator',
-    caption: 'One HTML file, no install.',
-    tone: 'ink',
-    accent: 'var(--build-sim)',
-    projectSlug: 'overhead-watertank-sim',
-    imageSrc: '/assets/projects/overhead-watertank-sim.jpg',
   },
 ]
 

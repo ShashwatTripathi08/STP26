@@ -145,6 +145,52 @@ export function useImageStatus(src: string | null): ImageStatus {
   return status
 }
 
+export interface FlattenedImage {
+  url: string | null
+  status: ImageStatus
+}
+
+export function useFlattenedImage(src: string, background: string, maxWidth: number = 1400): FlattenedImage {
+  const [state, setState] = useState<FlattenedImage>({ url: null, status: 'loading' })
+
+  useEffect(() => {
+    let cancelled = false
+    setState({ url: null, status: 'loading' })
+    const image = new Image()
+    image.onload = () => {
+      if (cancelled) {
+        return
+      }
+      const scale = Math.min(1, maxWidth / image.naturalWidth)
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        setState({ url: null, status: 'error' })
+        return
+      }
+      ctx.fillStyle = background
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+      setState({ url: canvas.toDataURL('image/jpeg', 0.92), status: 'ready' })
+    }
+    image.onerror = () => {
+      if (!cancelled) {
+        setState({ url: null, status: 'error' })
+      }
+    }
+    image.src = src
+    return () => {
+      cancelled = true
+      image.onload = null
+      image.onerror = null
+    }
+  }, [src, background, maxWidth])
+
+  return state
+}
+
 export function useResolvedSources(requests: PlateRequest[]): string[] | null {
   const [sources, setSources] = useState<string[] | null>(null)
   const requestsRef = useRef<PlateRequest[]>(requests)
