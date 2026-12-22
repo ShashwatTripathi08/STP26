@@ -39,6 +39,7 @@ export function HalftoneReveal({
       data-cursor="view"
       data-cursor-label="Look"
       className={'relative overflow-hidden ' + className}
+      style={{ backgroundColor: palette.paper }}
     >
       {live ? (
         <Suspense fallback={fallback}>

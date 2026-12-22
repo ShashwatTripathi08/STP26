@@ -92,56 +92,60 @@ export function BolKhataPreview({ showLink = true }: BolKhataPreviewProps): Reac
       </Reveal>
 
       <Reveal delay={0.1}>
-        <div
-          aria-hidden="true"
-          className="mx-auto w-full max-w-sm rounded-[28px] border border-line-hairline bg-elevated p-5"
-          style={{ boxShadow: '0 30px 70px -30px color-mix(in srgb, var(--build-bolkhata) 45%, transparent)' }}
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-index text-ink-muted">
-              {listening ? 'LISTENING' : done ? 'SAVED' : 'READING'}
-            </span>
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--build-bolkhata)' }}>
-              {listening ? (
-                <span className="absolute inset-0 animate-ping rounded-full opacity-40" style={{ backgroundColor: 'var(--build-bolkhata)' }} />
-              ) : null}
-              <span className="relative h-3 w-2 rounded-full bg-white" />
-            </span>
-          </div>
-
-          <p className="mt-5 min-h-[5.5rem] text-lg leading-snug">
-            {SENTENCE.slice(0, typed)}
-            {listening ? <span className="ml-0.5 inline-block h-5 w-px translate-y-1 bg-ink" /> : null}
-          </p>
-
-          <ul className="mt-4 space-y-2">
-            {CHIPS.map((chip, index) => (
-              <li
-                key={chip.label}
-                className="flex items-center justify-between rounded-xl border border-line-hairline px-3 py-2.5 transition-all duration-500"
-                style={{
-                  opacity: index < chips ? 1 : 0,
-                  transform: index < chips ? 'translateY(0)' : 'translateY(8px)',
-                  borderColor: index < chips ? 'var(--build-bolkhata)' : undefined,
-                }}
-              >
-                <span className="font-mono text-[10px] tracking-index text-ink-muted">{chip.label.toUpperCase()}</span>
-                <span className="text-sm font-semibold">{chip.value}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-4 min-h-[1.25rem] font-mono text-[11px] text-ink-secondary" style={{ opacity: done ? 1 : 0 }}>
-            Readback: {READBACK}
-          </p>
-          <button
-            type="button"
-            tabIndex={-1}
-            onClick={() => setRunId((current) => current + 1)}
-            className="mt-3 font-mono text-[10px] tracking-index text-ink-muted underline underline-offset-4"
+        <div className="mx-auto w-full max-w-sm">
+          <div
+            aria-hidden="true"
+            className="w-full rounded-[28px] border border-line-hairline bg-elevated p-5"
+            style={{ boxShadow: '0 30px 70px -30px color-mix(in srgb, var(--build-bolkhata) 45%, transparent)' }}
           >
-            REPLAY
-          </button>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] tracking-index text-ink-muted">
+                {listening ? 'LISTENING' : done ? 'SAVED' : 'READING'}
+              </span>
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--build-bolkhata)' }}>
+                {listening ? (
+                  <span className="absolute inset-0 animate-ping rounded-full opacity-40" style={{ backgroundColor: 'var(--build-bolkhata)' }} />
+                ) : null}
+                <span className="relative h-3 w-2 rounded-full bg-white" />
+              </span>
+            </div>
+
+            <p className="mt-5 min-h-[5.5rem] text-lg leading-snug">
+              {SENTENCE.slice(0, typed)}
+              {listening ? <span className="ml-0.5 inline-block h-5 w-px translate-y-1 bg-ink" /> : null}
+            </p>
+
+            <ul className="mt-4 space-y-2">
+              {CHIPS.map((chip, index) => (
+                <li
+                  key={chip.label}
+                  className="flex items-center justify-between rounded-xl border border-line-hairline px-3 py-2.5 transition-all duration-500"
+                  style={{
+                    opacity: index < chips ? 1 : 0,
+                    transform: index < chips ? 'translateY(0)' : 'translateY(8px)',
+                    borderColor: index < chips ? 'var(--build-bolkhata)' : undefined,
+                  }}
+                >
+                  <span className="font-mono text-[10px] tracking-index text-ink-muted">{chip.label.toUpperCase()}</span>
+                  <span className="text-sm font-semibold">{chip.value}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-4 min-h-[1.25rem] font-mono text-[11px] text-ink-secondary" style={{ opacity: done ? 1 : 0 }}>
+              Readback: {READBACK}
+            </p>
+          </div>
+          <div className="mt-3 flex justify-end px-1">
+            <button
+              type="button"
+              onClick={() => setRunId((current) => current + 1)}
+              aria-label="Replay Bol Khata voice entry preview"
+              className="rounded-sm font-mono text-[10px] tracking-index text-ink-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:text-ink"
+            >
+              REPLAY
+            </button>
+          </div>
         </div>
       </Reveal>
     </section>

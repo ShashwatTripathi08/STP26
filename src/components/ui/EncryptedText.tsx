@@ -75,10 +75,10 @@ export function EncryptedText({
       }}
     >
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible whitespace-pre-wrap">
+      <span aria-hidden="true" className="invisible whitespace-pre-wrap md:whitespace-nowrap">
         {text}
       </span>
-      <span aria-hidden="true" className="absolute left-0 top-0 w-full whitespace-pre-wrap">
+      <span aria-hidden="true" className="absolute left-0 top-0 w-full whitespace-pre-wrap md:whitespace-nowrap">
         {characters.map((char, index) => (
           <span key={index} className={index < shown ? revealedClassName : char === ' ' ? '' : encryptedClassName}>
             {index < shown || char === ' ' ? char : scrambled[index]}

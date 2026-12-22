@@ -126,7 +126,7 @@ export function Loader({ onComplete }: LoaderProps): ReactElement {
             {String(progress).padStart(3, '0')}
           </span>
         </div>
-        <div className="h-px w-full bg-line-hairline">
+        <div className="h-px w-full bg-ink-inverted/20">
           <div
             className="h-px origin-left bg-ink-inverted"
             style={{ transform: 'scaleX(' + progress / 100 + ')' }}

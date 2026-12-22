@@ -28,8 +28,6 @@
   --build-heisenbug-soft: rgba(232, 163, 23, 0.18);
   --build-meta: #1e1e1e;
   --build-meta-soft: rgba(30, 30, 30, 0.08);
-  --build-sim: #1593a8;
-  --build-sim-soft: rgba(21, 147, 168, 0.14);
   --grain-blend: multiply;
 }
 
@@ -58,8 +56,6 @@
   --build-heisenbug-soft: rgba(255, 185, 59, 0.18);
   --build-meta: #e8e8e6;
   --build-meta-soft: rgba(232, 232, 230, 0.1);
-  --build-sim: #34c3da;
-  --build-sim-soft: rgba(52, 195, 218, 0.16);
   --grain-blend: screen;
 }
 

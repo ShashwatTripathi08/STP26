@@ -24,9 +24,14 @@ export function HeroPortrait({ className = '' }: HeroPortraitProps): ReactElemen
       <HalftoneReveal
         src={PORTRAIT_ASSETS.primary}
         alt={HERO_COPY.portraitAlt}
-        className="aspect-[1792/2221] w-full"
+        className="aspect-[827/1024] w-full"
       />
-      <figcaption className="pointer-events-none absolute inset-x-0 top-[14%] flex items-start justify-between px-1 font-mono text-[10px] tracking-index text-ink-muted">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+        style={{ background: 'linear-gradient(to top, var(--bg-canvas) 0%, transparent 100%)' }}
+      />
+      <figcaption className="pointer-events-none absolute inset-x-0 top-[16%] flex items-start justify-between px-1 font-mono text-[10px] tracking-index text-ink-muted">
         <span>N°01 · PORTRAIT</span>
         <span>{pointerFine ? 'MOVE OVER ME' : 'TOUCH AND DRAG'}</span>
       </figcaption>
