@@ -23,13 +23,18 @@ export function HalftoneReveal({
   revealRadius = 170,
   className = '',
 }: HalftoneRevealProps): ReactElement {
-  const { palette, isInk } = useTheme()
+  const { palette } = useTheme()
   const reduceMotion = useReducedMotion()
   const pointerFine = usePointerFine()
   const status = useImageStatus(src)
   const { ref, near } = useNearViewport<HTMLDivElement>('120px')
   const live = status === 'ready' && near && !reduceMotion
-  const fallback = <PortraitFallback src={src} alt={alt} status={status} />
+  const fallback =
+    status === 'ready' ? (
+      <img src={src} alt={alt} draggable={false} className="h-full w-full object-cover grayscale" />
+    ) : status === 'error' ? (
+      <PortraitFallback src={src} alt={alt} status={status} />
+    ) : null
 
   return (
     <div
@@ -39,7 +44,6 @@ export function HalftoneReveal({
       data-cursor="view"
       data-cursor-label="Look"
       className={'relative overflow-hidden ' + className}
-      style={{ backgroundColor: palette.paper }}
     >
       {live ? (
         <Suspense fallback={fallback}>
@@ -54,7 +58,7 @@ export function HalftoneReveal({
             inkColor={palette.ink}
             accentColor={palette.ink}
             paperColor={palette.paper}
-            invert={isInk}
+            invert={false}
             contrast={1.15}
             revealRadius={pointerFine ? revealRadius : 120}
             softness={0.7}

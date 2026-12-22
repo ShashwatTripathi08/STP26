@@ -111,9 +111,9 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
       {
         id: 'route-home',
         group: 'Navigate',
-        label: 'Gallery',
-        hint: '00 · Home',
-        keywords: 'home gallery index landing start',
+        label: 'Home',
+        hint: '00 · Landing',
+        keywords: 'home index landing start',
         icon: Home,
         onSelect: () => {
           onClose()

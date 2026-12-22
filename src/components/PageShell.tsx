@@ -19,7 +19,7 @@ export function PageShell({ title, children, className = '' }: PageShellProps): 
   return (
     <motion.main
       className={
-        'relative z-10 mx-auto w-full max-w-stage px-[var(--page-gutter)] pb-24 pt-[max(7rem,env(safe-area-inset-top))] sm:pr-14 md:pr-16 ' +
+        'relative z-10 mx-auto w-full max-w-stage px-[var(--page-gutter)] pb-16 pt-[max(1.5rem,env(safe-area-inset-top))] sm:pr-14 md:pr-16 md:pt-[max(2rem,env(safe-area-inset-top))] ' +
         className
       }
       initial={{ opacity: 0, y: 24 }}

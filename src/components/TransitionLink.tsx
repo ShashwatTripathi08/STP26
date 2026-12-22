@@ -5,10 +5,10 @@ import { useBackgroundReact } from '../context/BackgroundReactContext'
 import { useTransition } from '../context/TransitionContext'
 
 export const BUTTON_PRIMARY =
-  'inline-flex h-12 items-center gap-2 rounded-full bg-inverted px-6 font-mono text-[12px] tracking-index text-ink-inverted'
+  'inline-flex h-12 items-center gap-2 rounded-full bg-inverted px-6 font-sans text-[14px] font-medium tracking-[-0.01em] text-ink-inverted transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0'
 
 export const BUTTON_OUTLINE =
-  'inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 font-mono text-[12px] tracking-index text-ink'
+  'inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 font-sans text-[14px] font-medium tracking-[-0.01em] text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface active:translate-y-0'
 
 interface TransitionLinkProps {
   to: string

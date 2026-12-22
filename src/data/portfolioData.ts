@@ -9,12 +9,11 @@ import type {
   ProjectItem,
   ProjectSlug,
   RoutePath,
-  SandboxTag,
   SocialLinks,
 } from '../types/portfolio'
 
 export const ROUTE_LABELS: Record<RoutePath, string> = {
-  '/': '00 · GALLERY',
+  '/': '00 · HOME',
   '/about': '01 · ABOUT',
   '/projects': '02 · PROJECTS',
   '/lab': '03 · LAB',
@@ -29,7 +28,6 @@ export const CONTACT_INFO: ContactInfo = {
     'https://www.linkedin.com/in/shashwat-tripathi-656917433?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   instagram: 'https://www.instagram.com/shashwat.tripathi18?gwpx=MWQwaGkwdGxlcXd5dA==',
   city: 'Mumbai, India',
-  coords: "19°16'N · 72°52'E",
   githubHandle: 'github.com/ShashwatTripathi08',
   linkedinHandle: 'linkedin.com/in/shashwat-tripathi',
   instagramHandle: '@shashwat.tripathi18',
@@ -220,19 +218,15 @@ export function getProjectBySlug(slug: string): ProjectItem | undefined {
 export const ABOUT_PROFILE: AboutProfile = {
   name: 'Shashwat Tripathi',
   role: 'Computer Engineering (AI & ML) student',
-  headline: 'Curious about how things work, and building after dark.',
+  headline: 'Curious about how things work, and building with care.',
   paragraphs: [
-    "I'm Shashwat, eighteen, a Computer Engineering student in Mumbai with AI and ML as my branch. I like knowing why something works, so I keep taking things apart until the basics make sense and then put them back together my own way.",
-    'The AI world moves fast. I try to keep up by learning the foundations first and trying small things myself, because I would rather understand one idea properly than recognise the names of twenty.',
-    'On the web side I care about the small stuff: a scroll that feels smooth, spacing that feels right, motion that only happens when it means something. Clean and quiet takes me longer to build than loud, and I think it is worth the time.',
-    "Away from the screen I read novels. Most of my building happens late at night, when it's quiet.",
+    'I’m Shashwat Tripathi, an 18-year-old Computer Engineering student in Mumbai specializing in AI & ML. I like figuring out how and why modern tech actually works—taking things apart until the fundamentals click, then putting them back together my own way.',
+    'AI moves fast, so instead of just chasing headlines, I focus on learning the foundations first and experimenting with small builds myself—testing different AI tools, digging into how they work under the hood, and seeing how teams are pushing them forward.',
+    'On the web side, I obsess over the tiny details. I’d rather spend extra time making an interface feel clean, quiet, and intentional than ship something half-baked just for the sake of having it up. Quality over quantity, every time.',
   ],
   facts: [
     { label: 'Based in', value: 'Mumbai, India' },
     { label: 'Studying', value: 'Computer Engineering, AI & ML' },
-    { label: 'Age', value: '18' },
-    { label: 'Reading', value: 'Novels, whenever there is time' },
-    { label: 'Builds', value: 'Late at night' },
   ],
 }
 
@@ -379,19 +373,6 @@ export const CONNECT_TOPICS: ConnectTopic[] = [
     prompt: 'No agenda needed. Say hello.',
     subject: 'Hello',
   },
-]
-
-export const SANDBOX_TAGS: SandboxTag[] = [
-  { id: 'react', label: 'React', weight: 3 },
-  { id: 'vite', label: 'Vite', weight: 2 },
-  { id: 'tailwind', label: 'Tailwind', weight: 2 },
-  { id: 'framer-motion', label: 'Framer Motion', weight: 3 },
-  { id: 'ai-ml', label: 'AI & ML', weight: 3 },
-  { id: 'python', label: 'Python', weight: 2 },
-  { id: 'java', label: 'Java', weight: 1 },
-  { id: 'c', label: 'C', weight: 1 },
-  { id: 'typescript', label: 'TypeScript', weight: 3 },
-  { id: 'ui-craft', label: 'UI Craft', weight: 2 },
 ]
 
 export const PROJECT_SLUGS: ProjectSlug[] = PROJECTS.map((project) => project.slug)

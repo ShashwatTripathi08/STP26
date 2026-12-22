@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react'
 import { motion } from 'framer-motion'
-import { BolKhataPreview } from './BolKhataPreview'
+import { ArrowUpRight } from 'lucide-react'
 import { CurrentlyBuildingStrip } from './CurrentlyBuildingStrip'
 import { DepthText } from './ui/DepthText'
 import { EncryptedText } from './ui/EncryptedText'
+import { FlexCarousel } from './ui/FlexCarousel'
 import { HeatwaveCanvas } from './ui/HeatwaveCanvas'
-import { HeisenbugShowcase } from './HeisenbugShowcase'
 import { HeroPortrait } from './HeroPortrait'
 import { HoverStrip } from './HoverStrip'
 import { MagneticWrap } from './ui/MagneticWrap'
@@ -16,7 +16,7 @@ import { useMumbaiClock } from '../hooks/useMumbaiClock'
 import { useSiteReady } from '../hooks/useSiteReady'
 import { MOTION } from '../types/portfolio'
 
-const HERO_SIZE = 'clamp(2.15rem, 5.6vw, 6.2rem)'
+const HERO_SIZE = 'clamp(2.6rem, 6.4vw, 7rem)'
 
 export function Home(): ReactElement {
   const ready = useSiteReady()
@@ -30,19 +30,19 @@ export function Home(): ReactElement {
 
   return (
     <PageShell title={SITE_TITLE}>
-      <section className="relative grid min-h-[calc(100svh-6rem)] items-end gap-6 md:grid-cols-[1.22fr_0.78fr]">
+      <section className="relative grid min-h-[calc(100svh-3rem)] items-end gap-6 md:grid-cols-[1.16fr_0.84fr]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 md:[mask-image:linear-gradient(to_right,black_0%,black_46%,transparent_66%)] md:[-webkit-mask-image:linear-gradient(to_right,black_0%,black_46%,transparent_66%)]"
-          style={{ left: 'calc(var(--page-gutter) * -1)', right: 'calc(var(--page-gutter) * -1)' }}
+          className="pointer-events-none absolute inset-y-0"
+          style={{ left: '50%', width: '100vw', transform: 'translateX(-50%)' }}
         >
           <HeatwaveCanvas className="absolute inset-0" strength={0.9} />
         </div>
 
-        <div className="relative z-10 min-w-0 self-center pb-6 md:pb-16">
+        <div className="relative z-10 min-w-0 self-center pb-6 md:pb-14">
           <p className="font-mono text-[11px] tracking-index text-ink-muted">{HERO_COPY.eyebrow.toUpperCase()}</p>
 
-          <h1 aria-label={CONTACT_INFO.name} className="mt-6">
+          <h1 aria-label={CONTACT_INFO.name} className="mt-5">
             <span className="block overflow-hidden pb-3 pr-4">
               <motion.span className="block" {...rise(0.05)}>
                 <DepthText text="Shashwat" fontSize={HERO_SIZE} />
@@ -55,16 +55,17 @@ export function Home(): ReactElement {
             </span>
           </h1>
 
-          <div className="mt-8 max-w-none">
+          <div className="mt-7 max-w-none">
             <EncryptedText
               key={ready ? 'ready' : 'waiting'}
               text={HERO_COPY.role}
               trigger={ready ? 'mount' : 'hover'}
               startDelayMs={500}
-              className="font-mono text-[12px] uppercase tracking-index text-ink md:whitespace-nowrap"
+              nowrap
+              className="font-mono text-[12px] uppercase tracking-index text-ink"
               encryptedClassName="text-ink-muted"
             />
-            <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
+            <p className="mt-4 max-w-[34rem] font-sans text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -80,8 +81,8 @@ export function Home(): ReactElement {
             </MagneticWrap>
           </div>
 
-          <p className="mt-10 font-mono text-[10px] tracking-index tabular text-ink-muted">
-            MUMBAI · {clock} · {CONTACT_INFO.coords}
+          <p className="mt-9 font-mono text-[10px] tracking-index tabular text-ink-muted">
+            MUMBAI · {clock}
           </p>
         </div>
 
@@ -94,9 +95,9 @@ export function Home(): ReactElement {
         <CurrentlyBuildingStrip />
       </Reveal>
 
-      <section aria-label="Selected work" className="pt-28">
+      <section aria-label="Selected work" className="pt-24">
         <Reveal>
-          <div className="mb-10 flex items-end justify-between gap-6">
+          <div className="mb-8 flex items-end justify-between gap-6">
             <div>
               <SectionLabel index="01" label="Selected work" />
               <h2 className="mt-4 font-display text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-none tracking-tightest">
@@ -108,16 +109,42 @@ export function Home(): ReactElement {
             </span>
           </div>
         </Reveal>
+
+        <Reveal className="mb-12">
+          <FlexCarousel className="h-[58vh] min-h-[380px] max-h-[580px] w-full" />
+        </Reveal>
+
         <HoverStrip />
+
         <Reveal className="mt-8">
           <TransitionLink to="/projects" className={BUTTON_OUTLINE}>
             All projects
+            <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
           </TransitionLink>
         </Reveal>
       </section>
 
-      <BolKhataPreview />
-      <HeisenbugShowcase />
+      <section aria-label="About" className="mt-24 border-t border-line-hairline pt-20">
+        <Reveal>
+          <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+            <div>
+              <SectionLabel index="02" label="About" />
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1.04] tracking-tightest text-balance">
+                Curious about how things work, and why they feel right.
+              </h2>
+            </div>
+            <div className="flex flex-col items-start gap-5 md:pb-1">
+              <p className="max-w-[34rem] font-sans text-base leading-relaxed text-ink-secondary">
+                Computer Engineering student in Mumbai focused on AI and ML fundamentals. I like taking systems apart until they click, then crafting calm, intentional interfaces around them.
+              </p>
+              <TransitionLink to="/about" className={BUTTON_OUTLINE} holdKey="home-about" strength={0.45}>
+                More about me
+                <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+              </TransitionLink>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </PageShell>
   )
 }

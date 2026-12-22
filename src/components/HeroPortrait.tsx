@@ -21,17 +21,21 @@ export function HeroPortrait({ className = '' }: HeroPortraitProps): ReactElemen
       animate={{ clipPath: ready ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)' }}
       transition={{ duration: 1.1, ease: MOTION.CURTAIN_EASE, delay: 0.15 }}
     >
-      <HalftoneReveal
-        src={PORTRAIT_ASSETS.primary}
-        alt={HERO_COPY.portraitAlt}
-        className="aspect-[827/1024] w-full"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
-        style={{ background: 'linear-gradient(to top, var(--bg-canvas) 0%, transparent 100%)' }}
-      />
-      <figcaption className="pointer-events-none absolute inset-x-0 top-[16%] flex items-start justify-between px-1 font-mono text-[10px] tracking-index text-ink-muted">
+      <div className="relative aspect-[827/790] w-full overflow-hidden">
+        <div className="absolute inset-x-0 bottom-0 aspect-[827/1024] w-full">
+          <HalftoneReveal
+            src={PORTRAIT_ASSETS.primary}
+            alt={HERO_COPY.portraitAlt}
+            className="h-full w-full"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'linear-gradient(to top, var(--bg-canvas) 0%, transparent 14%)' }}
+        />
+      </div>
+      <figcaption className="pointer-events-none relative z-10 mt-2 flex items-center justify-between px-0.5 pb-2 font-mono text-[10px] tracking-index text-ink-muted">
         <span>N°01 · PORTRAIT</span>
         <span>{pointerFine ? 'MOVE OVER ME' : 'TOUCH AND DRAG'}</span>
       </figcaption>
