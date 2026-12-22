@@ -43,8 +43,6 @@ export default {
           'heisenbug-soft': 'var(--build-heisenbug-soft)',
           meta: 'var(--build-meta)',
           'meta-soft': 'var(--build-meta-soft)',
-          sim: 'var(--build-sim)',
-          'sim-soft': 'var(--build-sim-soft)',
         },
       },
       letterSpacing: {

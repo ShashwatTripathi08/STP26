@@ -5,8 +5,12 @@ import { ExternalLink, TransitionLink } from './TransitionLink'
 import { useTransition } from '../context/TransitionContext'
 import { PROJECTS } from '../data/portfolioData'
 
+const COUNT_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+
 export function Projects(): ReactElement {
   const { navigateWithCurtain } = useTransition()
+  const countWord = COUNT_WORDS[PROJECTS.length] ?? String(PROJECTS.length)
+  const countNoun = PROJECTS.length === 1 ? 'build' : 'builds'
 
   return (
     <PageShell title="Projects — Shashwat Tripathi">
@@ -18,7 +22,7 @@ export function Projects(): ReactElement {
           </h1>
         </div>
         <p className="max-w-sm text-lg leading-relaxed text-ink-secondary">
-          Four builds so far. Each one taught me something I did not know when I started it.
+          {countWord} {countNoun} so far. Each one taught me something I did not know when I started it.
         </p>
       </header>
 

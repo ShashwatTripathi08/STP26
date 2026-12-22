@@ -16,7 +16,7 @@ import { useMumbaiClock } from '../hooks/useMumbaiClock'
 import { useSiteReady } from '../hooks/useSiteReady'
 import { MOTION } from '../types/portfolio'
 
-const HERO_SIZE = 'clamp(3rem, 9.4vw, 8.6rem)'
+const HERO_SIZE = 'clamp(2.15rem, 5.6vw, 6.2rem)'
 
 export function Home(): ReactElement {
   const ready = useSiteReady()
@@ -30,41 +30,41 @@ export function Home(): ReactElement {
 
   return (
     <PageShell title={SITE_TITLE}>
-      <section className="relative grid min-h-[calc(100svh-6rem)] items-end gap-6 md:grid-cols-[1.15fr_0.85fr]">
+      <section className="relative grid min-h-[calc(100svh-6rem)] items-end gap-6 md:grid-cols-[1.22fr_0.78fr]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0"
+          className="pointer-events-none absolute inset-y-0 md:[mask-image:linear-gradient(to_right,black_0%,black_46%,transparent_66%)] md:[-webkit-mask-image:linear-gradient(to_right,black_0%,black_46%,transparent_66%)]"
           style={{ left: 'calc(var(--page-gutter) * -1)', right: 'calc(var(--page-gutter) * -1)' }}
         >
           <HeatwaveCanvas className="absolute inset-0" strength={0.9} />
         </div>
 
-        <div className="relative z-10 self-center pb-6 md:pb-16">
+        <div className="relative z-10 min-w-0 self-center pb-6 md:pb-16">
           <p className="font-mono text-[11px] tracking-index text-ink-muted">{HERO_COPY.eyebrow.toUpperCase()}</p>
 
           <h1 aria-label={CONTACT_INFO.name} className="mt-6">
-            <span className="block overflow-hidden pb-3">
+            <span className="block overflow-hidden pb-3 pr-4">
               <motion.span className="block" {...rise(0.05)}>
                 <DepthText text="Shashwat" fontSize={HERO_SIZE} />
               </motion.span>
             </span>
-            <span className="block overflow-hidden pb-3">
+            <span className="block overflow-hidden pb-3 pr-4">
               <motion.span className="block" {...rise(0.18)}>
                 <DepthText text="Tripathi" fontSize={HERO_SIZE} />
               </motion.span>
             </span>
           </h1>
 
-          <div className="mt-8 max-w-[34rem]">
+          <div className="mt-8 max-w-none">
             <EncryptedText
               key={ready ? 'ready' : 'waiting'}
               text={HERO_COPY.role}
               trigger={ready ? 'mount' : 'hover'}
               startDelayMs={500}
-              className="font-mono text-[12px] uppercase tracking-index text-ink"
+              className="font-mono text-[12px] uppercase tracking-index text-ink md:whitespace-nowrap"
               encryptedClassName="text-ink-muted"
             />
-            <p className="mt-4 text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
+            <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -85,8 +85,8 @@ export function Home(): ReactElement {
           </p>
         </div>
 
-        <div className="relative z-10 flex w-full justify-end self-end">
-          <HeroPortrait className="max-w-[560px]" />
+        <div className="relative z-10 flex w-full min-w-0 justify-end self-end">
+          <HeroPortrait className="w-full max-w-[560px]" />
         </div>
       </section>
 

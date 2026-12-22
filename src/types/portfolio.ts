@@ -9,9 +9,8 @@ export type ProjectSlug =
   | 'bol-khata'
   | 'heisenbug-ai'
   | 'this-portfolio'
-  | 'overhead-watertank-sim'
 
-export type ProjectCategory = 'Web App' | 'Voice Utility' | 'Agentic AI' | 'Meta Build' | 'Simulation'
+export type ProjectCategory = 'Web App' | 'Voice Utility' | 'Agentic AI' | 'Meta Build'
 
 export type ProjectStatus = 'Shipped' | 'In progress'
 
