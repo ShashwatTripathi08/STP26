@@ -16,7 +16,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Gallery', icon: Home },
+  { to: '/', label: 'Home', icon: Home },
   { to: '/about', label: 'About', icon: User },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
   { to: '/lab', label: 'Lab', icon: FlaskConical },

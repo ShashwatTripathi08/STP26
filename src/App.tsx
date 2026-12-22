@@ -65,14 +65,14 @@ class RouteErrorBoundary extends Component<RouteErrorBoundaryProps, RouteErrorBo
     }
 
     return (
-      <main className="relative z-10 mx-auto flex min-h-[72vh] w-full max-w-stage flex-col justify-center px-[var(--page-gutter)] pb-24 pt-32">
+      <main className="relative z-10 mx-auto flex min-h-[72vh] w-full max-w-stage flex-col justify-center px-[var(--page-gutter)] pb-24 pt-12">
         <p className="font-mono text-[11px] tracking-index text-ink-muted">ROUTE ERROR · RECOVERY</p>
         <h1 className="mt-4 font-sculpt text-[clamp(2.4rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-sculpt text-ink">
           Page failed to load
         </h1>
         <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-secondary">
           A route module hit an unexpected error while loading. You can try loading it again or head
-          back to the main gallery.
+          back to the home page.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button

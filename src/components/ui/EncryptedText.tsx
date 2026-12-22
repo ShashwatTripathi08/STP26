@@ -21,6 +21,7 @@ export interface EncryptedTextProps {
   startDelayMs?: number
   charset?: string
   trigger?: 'view' | 'hover' | 'mount'
+  nowrap?: boolean
 }
 
 export function EncryptedText({
@@ -33,6 +34,7 @@ export function EncryptedText({
   startDelayMs = 0,
   charset = DEFAULT_CHARSET,
   trigger = 'view',
+  nowrap = false,
 }: EncryptedTextProps): ReactElement {
   const reduceMotion = useReducedMotion()
   const { ref, near } = useNearViewport<HTMLSpanElement>('0px', true)
@@ -41,6 +43,7 @@ export function EncryptedText({
   const [scrambled, setScrambled] = useState<string[]>(() => makeScramble(text, charset))
   const characters = Array.from(text)
   const active = trigger === 'mount' || near
+  const wrapClass = nowrap ? 'whitespace-pre-wrap md:whitespace-nowrap' : 'whitespace-pre-wrap break-words'
 
   useEffect(() => {
     if (reduceMotion || !active) {
@@ -67,7 +70,7 @@ export function EncryptedText({
   return (
     <span
       ref={ref}
-      className={'relative inline-block ' + className}
+      className={'relative inline-block max-w-full align-top ' + className}
       onPointerEnter={() => {
         if (trigger === 'hover') {
           setRunId((current) => current + 1)
@@ -75,10 +78,10 @@ export function EncryptedText({
       }}
     >
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible whitespace-pre-wrap md:whitespace-nowrap">
+      <span aria-hidden="true" className={'invisible block ' + wrapClass}>
         {text}
       </span>
-      <span aria-hidden="true" className="absolute left-0 top-0 w-full whitespace-pre-wrap md:whitespace-nowrap">
+      <span aria-hidden="true" className={'absolute left-0 top-0 w-full ' + wrapClass}>
         {characters.map((char, index) => (
           <span key={index} className={index < shown ? revealedClassName : char === ' ' ? '' : encryptedClassName}>
             {index < shown || char === ' ' ? char : scrambled[index]}

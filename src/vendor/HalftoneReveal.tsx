@@ -284,21 +284,29 @@ void main() {
   float delay = length(field) * 1.15 + hash(floor(p / uCell)) * 0.06;
   float grow = smoothstep(0.0, 1.0, clamp((uIntro * 1.7 - delay) / 0.45, 0.0, 1.0));
 
-  vec3 print = uPaper;
+  vec4 sharp = photo(p, 0.0, 0.0);
+  float subjectA = sharp.a < 0.03 ? 0.0 : sharp.a;
+  vec3 printPremul = vec3(0.0);
+  float printA = 0.0;
   if (uMode < 0.5) {
-    float k = dots(p, base, coverage(photo(center(p, base), lod, 0.5)), 0.0, grow);
-    print = mix(uPaper, uInk, k);
+    vec4 s0 = photo(center(p, base), lod, 0.5);
+    float kDot = s0.a > 0.04 ? dots(p, base, coverage(s0), 0.0, grow) : 0.0;
+    printPremul = uInk * kDot + uPaper * subjectA * (1.0 - kDot);
+    printA = kDot + subjectA * (1.0 - kDot);
   } else if (uMode < 1.5) {
     float second = base + 0.5236;
-    float tA = coverage(photo(center(p, base), lod, 0.5));
-    float tB = coverage(photo(center(p + drift, second) - drift, lod, 0.5));
-    float kA = dots(p, base, pow(tA, 1.9), 0.0, grow);
-    float kB = dots(p + drift, second, clamp(tB * 1.3, 0.0, 1.0) * 0.8, 1.0, grow);
+    vec4 sA = photo(center(p, base), lod, 0.5);
+    vec4 sB = photo(center(p + drift, second) - drift, lod, 0.5);
+    float kA = sA.a > 0.04 ? dots(p, base, pow(coverage(sA), 1.9), 0.0, grow) : 0.0;
+    float kB = sB.a > 0.04 ? dots(p + drift, second, clamp(coverage(sB) * 1.3, 0.0, 1.0) * 0.8, 1.0, grow) : 0.0;
+    vec3 print = uPaper;
     if (dot(uPaper, LUMA) > 0.5) {
       print = uPaper * mix(vec3(1.0), uAccent, kB) * mix(vec3(1.0), uInk, kA);
     } else {
       print = min(uPaper + uAccent * kB + uInk * kA, vec3(1.0));
     }
+    printA = max(subjectA, max(kA, kB));
+    printPremul = print * printA;
   } else if (dot(uPaper, LUMA) > 0.5) {
     float ac = base - 0.5236;
     float am = base + 0.5236;
@@ -307,25 +315,29 @@ void main() {
     vec4 sm = photo(center(p - drift, am) + drift, lod, 0.5);
     vec4 sy = photo(center(p + drift.yx, ay) - drift.yx, lod, 0.5);
     vec4 sk = photo(center(p, base), lod, 0.5);
-    float kc = sc.a > 0.0 ? dots(p + drift, ac, plate(separate(sc.rgb).x, sc.a), 1.0, grow) : 0.0;
-    float km = sm.a > 0.0 ? dots(p - drift, am, plate(separate(sm.rgb).y, sm.a), 2.0, grow) : 0.0;
-    float ky = sy.a > 0.0 ? dots(p + drift.yx, ay, plate(separate(sy.rgb).z, sy.a), 3.0, grow) : 0.0;
-    float kk = sk.a > 0.0 ? dots(p, base, plate(separate(sk.rgb).w, sk.a), 4.0, grow) : 0.0;
-    print = uPaper;
+    float kc = sc.a > 0.04 ? dots(p + drift, ac, plate(separate(sc.rgb).x, sc.a), 1.0, grow) : 0.0;
+    float km = sm.a > 0.04 ? dots(p - drift, am, plate(separate(sm.rgb).y, sm.a), 2.0, grow) : 0.0;
+    float ky = sy.a > 0.04 ? dots(p + drift.yx, ay, plate(separate(sy.rgb).z, sy.a), 3.0, grow) : 0.0;
+    float kk = sk.a > 0.04 ? dots(p, base, plate(separate(sk.rgb).w, sk.a), 4.0, grow) : 0.0;
+    vec3 print = uPaper;
     print *= mix(vec3(1.0), CYAN, kc);
     print *= mix(vec3(1.0), MAGENTA, km);
     print *= mix(vec3(1.0), YELLOW, ky);
     print *= mix(vec3(1.0), KEY, kk);
+    printA = max(subjectA, max(max(kc, km), max(ky, kk)));
+    printPremul = print * printA;
   } else {
     float ar = base - 0.5236;
     float ag = base + 0.5236;
     vec4 sr = photo(center(p + drift, ar) - drift, lod, 0.5);
     vec4 sg = photo(center(p - drift, ag) + drift, lod, 0.5);
     vec4 sb = photo(center(p, base), lod, 0.5);
-    float kr = dots(p + drift, ar, plate(emit(sr.rgb).x, sr.a), 1.0, grow);
-    float kg = dots(p - drift, ag, plate(emit(sg.rgb).y, sg.a), 2.0, grow);
-    float kb = dots(p, base, plate(emit(sb.rgb).z, sb.a), 3.0, grow);
-    print = min(uPaper + RED * kr + GREEN * kg + BLUE * kb, vec3(1.0));
+    float kr = sr.a > 0.04 ? dots(p + drift, ar, plate(emit(sr.rgb).x, sr.a), 1.0, grow) : 0.0;
+    float kg = sg.a > 0.04 ? dots(p - drift, ag, plate(emit(sg.rgb).y, sg.a), 2.0, grow) : 0.0;
+    float kb = sb.a > 0.04 ? dots(p, base, plate(emit(sb.rgb).z, sb.a), 3.0, grow) : 0.0;
+    vec3 print = min(uPaper + RED * kr + GREEN * kg + BLUE * kb, vec3(1.0));
+    printA = max(subjectA, max(max(kr, kg), kb));
+    printPremul = print * printA;
   }
 
   vec2 maskUv = vec2(p.x / uView.x, 1.0 - p.y / uView.y);
@@ -337,9 +349,8 @@ void main() {
   float r = reach(1.0) * 1.08 * shown;
   float w = max(fwidth(d), 0.0001) * 0.75;
   float k = smoothstep(r + w, r - w, d) * clamp(r / (w * 2.0), 0.0, 1.0);
-  vec4 sharp = photo(p, 0.0, 0.0);
-  vec3 real = mix(uPaper, sharp.rgb, sharp.a);
-  outColor = vec4(mix(print, real, k), 1.0);
+  vec3 realPremul = sharp.rgb * subjectA;
+  outColor = vec4(mix(printPremul, realPremul, k), mix(printA, subjectA, k));
 }`;
 
 const MODES: Record<string, number> = { mono: 0, duotone: 1, color: 2 };
@@ -477,7 +488,8 @@ const HalftoneReveal = ({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false,
@@ -677,6 +689,8 @@ const HalftoneReveal = ({
       const image = state.image;
       const intro = !image ? 0 : !s.intro || reduce ? 1 : Math.min(1, (now - state.introStart) / 1000 / INTRO_SECONDS);
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(viewProgram);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, imageTexture);

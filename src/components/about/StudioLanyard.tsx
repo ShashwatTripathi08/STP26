@@ -6,10 +6,11 @@ import { ReflectiveCard } from '../ui/ReflectiveCard'
 import { useNearViewport } from '../../hooks/useNearViewport'
 import { CONTACT_INFO } from '../../data/portfolioData'
 
-const CARD_WIDTH = 280
-const CARD_HEIGHT = 420
-const STRAP_LENGTH = 84
-const STAGE_HEIGHT = 560
+const CARD_WIDTH = 240
+const CARD_HEIGHT = 320
+const STRAP_LENGTH = 44
+const STAGE_HEIGHT = 398
+const CLIP_OFFSET_Y = -CARD_HEIGHT / 2 + 10
 
 interface DragState {
   active: boolean
@@ -38,7 +39,7 @@ function buildStrapPath(
   const dy = clipY
   const dist = Math.hypot(dx, dy)
   const slack = Math.max(0, restLength - dist)
-  const sag = Math.min(28, slack * 0.55)
+  const sag = Math.min(20, slack * 0.52)
   const midX = (anchorX + clipX) / 2 + dx * 0.08
   const midY = dy * 0.52 + sag
   return `M ${anchorX.toFixed(1)} 0 Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${clipX.toFixed(1)} ${clipY.toFixed(1)}`
@@ -91,7 +92,6 @@ export function StudioLanyard(): ReactElement {
 
       let stageWidth = stage.clientWidth || 360
       let anchorX = stageWidth / 2
-      const clipOffsetY = -CARD_HEIGHT / 2 + 12
 
       const engine = Matter.Engine.create({
         gravity: { x: 0, y: 1.45, scale: 0.001 },
@@ -103,21 +103,21 @@ export function StudioLanyard(): ReactElement {
         CARD_WIDTH,
         CARD_HEIGHT,
         {
-          frictionAir: 0.032,
+          frictionAir: 0.036,
           density: 0.0038,
-          restitution: 0.35,
-          angle: -0.04,
-          chamfer: { radius: 24 },
+          restitution: 0.32,
+          angle: -0.035,
+          chamfer: { radius: 22 },
         },
       )
-      Matter.Body.setAngularVelocity(body, 0.012)
+      Matter.Body.setAngularVelocity(body, 0.01)
 
       const anchorConstraint = Matter.Constraint.create({
         pointA: { x: anchorX, y: 0 },
         bodyB: body,
-        pointB: { x: 0, y: clipOffsetY },
+        pointB: { x: 0, y: CLIP_OFFSET_Y },
         length: STRAP_LENGTH,
-        stiffness: 0.24,
+        stiffness: 0.25,
         damping: 0.08,
       })
 
@@ -134,8 +134,8 @@ export function StudioLanyard(): ReactElement {
 
         const cos = Math.cos(angle)
         const sin = Math.sin(angle)
-        const clipX = bx - clipOffsetY * sin
-        const clipY = by + clipOffsetY * cos
+        const clipX = bx - CLIP_OFFSET_Y * sin
+        const clipY = by + CLIP_OFFSET_Y * cos
 
         const d = buildStrapPath(anchorX, clipX, clipY, STRAP_LENGTH)
         if (strapPathRef.current) {
@@ -174,12 +174,12 @@ export function StudioLanyard(): ReactElement {
       physicsRef.current = {
         reset: () => {
           Matter.Body.setPosition(body, {
-            x: anchorX + 26,
-            y: STRAP_LENGTH + CARD_HEIGHT / 2 - 8,
+            x: anchorX + 20,
+            y: STRAP_LENGTH + CARD_HEIGHT / 2 - 6,
           })
-          Matter.Body.setVelocity(body, { x: -3.2, y: 0 })
-          Matter.Body.setAngle(body, 0.14)
-          Matter.Body.setAngularVelocity(body, -0.025)
+          Matter.Body.setVelocity(body, { x: -2.8, y: 0 })
+          Matter.Body.setAngle(body, 0.12)
+          Matter.Body.setAngularVelocity(body, -0.022)
         },
         onDragStart: (clientX: number, clientY: number) => {
           const rect = stage.getBoundingClientRect()
@@ -194,25 +194,25 @@ export function StudioLanyard(): ReactElement {
           const rect = stage.getBoundingClientRect()
           const localX = clientX - rect.left
           const localY = clientY - rect.top
-          const maxPullX = Math.max(120, stageWidth * 0.48)
+          const maxPullX = Math.max(96, stageWidth * 0.42)
           const targetX = Math.max(
             anchorX - maxPullX,
             Math.min(anchorX + maxPullX, localX - dragOffsetX),
           )
           const targetY = Math.max(
-            CARD_HEIGHT * 0.5 + 16,
-            Math.min(STAGE_HEIGHT - CARD_HEIGHT * 0.18, localY - dragOffsetY),
+            CARD_HEIGHT * 0.5 + 12,
+            Math.min(STAGE_HEIGHT - CARD_HEIGHT * 0.22, localY - dragOffsetY),
           )
           Matter.Body.setPosition(body, { x: targetX, y: targetY })
           Matter.Body.setVelocity(body, { x: vx * 0.18, y: vy * 0.18 })
-          const pullAngle = Math.max(-0.48, Math.min(0.48, ((targetX - anchorX) / 280) * -0.55))
+          const pullAngle = Math.max(-0.42, Math.min(0.42, ((targetX - anchorX) / 240) * -0.5))
           Matter.Body.setAngle(body, body.angle + (pullAngle - body.angle) * 0.16)
         },
         onDragEnd: (vx: number, vy: number) => {
-          const clampedVx = Math.max(-22, Math.min(22, vx * 0.72))
-          const clampedVy = Math.max(-18, Math.min(18, vy * 0.55))
+          const clampedVx = Math.max(-18, Math.min(18, vx * 0.68))
+          const clampedVy = Math.max(-14, Math.min(14, vy * 0.5))
           Matter.Body.setVelocity(body, { x: clampedVx, y: clampedVy })
-          Matter.Body.setAngularVelocity(body, -clampedVx * 0.0055)
+          Matter.Body.setAngularVelocity(body, -clampedVx * 0.005)
         },
       }
 
@@ -329,7 +329,7 @@ export function StudioLanyard(): ReactElement {
       badge="Builder"
       status="Building"
       idLabel="Based in"
-      idValue="Mumbai, India"
+      idValue={CONTACT_INFO.city}
       width={CARD_WIDTH}
       height={CARD_HEIGHT}
     />
@@ -337,36 +337,18 @@ export function StudioLanyard(): ReactElement {
 
   if (!physicsActive) {
     return (
-      <div ref={sectionRef} className="flex flex-col items-center gap-5 py-8">
-        <div className="flex h-16 w-5 flex-col items-center">
-          <span className="h-full w-3 rounded-t-sm border-x border-line-hairline bg-inverted/90" />
-          <span className="h-3 w-5 rounded-b-sm border border-line-strong bg-elevated" />
+      <div ref={sectionRef} className="flex flex-col items-center">
+        <div className="flex h-10 w-5 flex-col items-center" aria-hidden="true">
+          <span className="h-full w-2.5 border-x border-line-hairline bg-inverted/90" />
+          <span className="h-2.5 w-4 rounded-b-sm border border-line-strong bg-elevated" />
         </div>
-        <div className="relative flex justify-center">
-          {cardNode}
-        </div>
-        <p className="font-mono text-[10px] tracking-index text-ink-muted">STUDIO PASS · MUMBAI</p>
+        <div className="relative flex justify-center">{cardNode}</div>
       </div>
     )
   }
 
   return (
-    <div ref={sectionRef} className="relative w-full select-none">
-      <div className="flex items-center justify-between border-b border-line-hairline pb-3">
-        <span className="font-mono text-[10px] tracking-index text-ink-muted">
-          {dragging ? 'HOLDING PASS · RELEASE TO FLICK' : 'DRAG OR FLICK THE PASS'}
-        </span>
-        <button
-          type="button"
-          onClick={handleReset}
-          data-cursor="link"
-          className="inline-flex items-center gap-1.5 rounded-full border border-line-hairline px-3 py-1 font-mono text-[10px] tracking-index text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
-        >
-          <RotateCcw size={11} aria-hidden="true" />
-          SWING
-        </button>
-      </div>
-
+    <div ref={sectionRef} className="relative mx-auto w-full max-w-[440px] select-none">
       <div
         ref={stageRef}
         className="relative w-full overflow-x-clip overflow-y-visible"
@@ -374,7 +356,7 @@ export function StudioLanyard(): ReactElement {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 z-20 h-3 w-8 -translate-x-1/2 rounded-b-md border border-t-0 border-line-strong bg-inverted"
+          className="pointer-events-none absolute left-1/2 top-0 z-20 h-2.5 w-7 -translate-x-1/2 rounded-b-md border border-t-0 border-line-strong bg-inverted"
         />
 
         <svg
@@ -383,37 +365,37 @@ export function StudioLanyard(): ReactElement {
         >
           <path
             ref={strapPathRef}
-            d={`M 180 0 Q 180 ${STRAP_LENGTH * 0.5} 180 ${STRAP_LENGTH + 12}`}
+            d={`M 220 0 Q 220 ${STRAP_LENGTH * 0.5} 220 ${STRAP_LENGTH + 10}`}
             fill="none"
             stroke="currentColor"
-            strokeWidth={14}
+            strokeWidth={11}
             strokeLinecap="butt"
             className="text-ink"
           />
           <path
             ref={strapHighlightRef}
-            d={`M 180 0 Q 180 ${STRAP_LENGTH * 0.5} 180 ${STRAP_LENGTH + 12}`}
+            d={`M 220 0 Q 220 ${STRAP_LENGTH * 0.5} 220 ${STRAP_LENGTH + 10}`}
             fill="none"
             stroke="currentColor"
-            strokeWidth={2}
-            strokeDasharray="6 6"
+            strokeWidth={1.5}
+            strokeDasharray="5 5"
             className="text-ink-inverted/30"
           />
-          <g ref={clipRingRef} transform={`translate(180, ${STRAP_LENGTH + 12})`}>
+          <g ref={clipRingRef} transform={`translate(220, ${STRAP_LENGTH + 10})`}>
             <rect
-              x={-11}
-              y={-9}
-              width={22}
-              height={12}
-              rx={3}
+              x={-9}
+              y={-7}
+              width={18}
+              height={10}
+              rx={2.5}
               fill="var(--bg-elevated)"
               stroke="var(--border-strong)"
               strokeWidth={1.5}
             />
             <circle
               cx={0}
-              cy={5}
-              r={4.5}
+              cy={4}
+              r={3.5}
               fill="none"
               stroke="var(--border-strong)"
               strokeWidth={1.5}
@@ -433,15 +415,31 @@ export function StudioLanyard(): ReactElement {
           style={{
             width: CARD_WIDTH,
             height: CARD_HEIGHT,
+            transform: `translate3d(100px, ${STRAP_LENGTH}px, 0)`,
             transformOrigin: '50% 50%',
           }}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-2.5 z-30 h-2.5 w-11 -translate-x-1/2 rounded-full border border-line-strong/40 bg-canvas"
+            className="pointer-events-none absolute left-1/2 top-[7px] z-30 h-[7px] w-9 -translate-x-1/2 rounded-full border border-line-strong/40 bg-canvas"
           />
           <div className={dragging ? 'pointer-events-none' : ''}>{cardNode}</div>
         </div>
+      </div>
+
+      <div className="mt-1 flex items-center justify-center gap-3">
+        <span className="font-mono text-[10px] tracking-index text-ink-muted">
+          {dragging ? 'RELEASE TO SWING' : 'DRAG OR PULL'}
+        </span>
+        <button
+          type="button"
+          onClick={handleReset}
+          data-cursor="link"
+          className="inline-flex items-center gap-1 rounded-full border border-line-hairline px-2.5 py-1 font-sans text-[11px] font-medium text-ink-secondary transition-colors hover:border-line-strong hover:bg-surface hover:text-ink"
+        >
+          <RotateCcw size={11} aria-hidden="true" />
+          Swing
+        </button>
       </div>
     </div>
   )

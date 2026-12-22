@@ -67,12 +67,6 @@ export interface ConnectTopic {
   subject: string
 }
 
-export interface SandboxTag {
-  id: string
-  label: string
-  weight: 1 | 2 | 3
-}
-
 export interface CarouselPlate {
   id: string
   index: string
@@ -94,7 +88,6 @@ export interface SocialLinks {
 export interface ContactInfo extends SocialLinks {
   name: string
   city: string
-  coords: string
   githubHandle: string
   linkedinHandle: string
   instagramHandle: string
