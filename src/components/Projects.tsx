@@ -1,12 +1,15 @@
-import { useState } from 'react'
-import type { ReactElement } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { PageShell, Reveal, SectionLabel } from './PageShell'
 import { JellyRadio } from './ui/JellyRadio'
 import { TiltedCard } from './ui/TiltedCard'
 import { ExternalLink, TransitionLink } from './TransitionLink'
+import { useTheme } from '../context/ThemeContext'
 import { useTransition } from '../context/TransitionContext'
 import { PROJECTS } from '../data/portfolioData'
+import { isLightColor, resolveCssColor, useImageStatus } from '../lib/imageTools'
+import type { ProjectItem } from '../types/portfolio'
 
 type ViewMode = 'grid' | 'list'
 
@@ -16,6 +19,129 @@ const VIEW_ITEMS = [
   { value: 'grid', label: 'Grid' },
   { value: 'list', label: 'List' },
 ]
+
+interface ProjectListRowProps {
+  project: ProjectItem
+}
+
+function ProjectListRow({ project }: ProjectListRowProps): ReactElement {
+  const { theme } = useTheme()
+  const status = useImageStatus(project.imageSrc)
+  const ready = status === 'ready' && project.imageSrc !== null
+  const rowRef = useRef<HTMLDivElement>(null)
+  const spotRef = useRef<HTMLSpanElement>(null)
+  const canSpotlightRef = useRef<boolean>(false)
+
+  useEffect(() => {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    canSpotlightRef.current = fine && !reduced
+  }, [])
+
+  const updateSpotlight = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    if (!canSpotlightRef.current || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) {
+      return
+    }
+    const row = rowRef.current
+    const spot = spotRef.current
+    if (!row || !spot) {
+      return
+    }
+    const rect = row.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    spot.style.setProperty('--row-spot-x', `${x.toFixed(1)}px`)
+    spot.style.setProperty('--row-spot-y', `${y.toFixed(1)}px`)
+    spot.style.opacity = '1'
+  }
+
+  const hideSpotlight = (): void => {
+    const spot = spotRef.current
+    if (spot) {
+      spot.style.opacity = '0'
+    }
+  }
+
+  const fallbackBg = resolveCssColor(project.accent)
+  const fallbackFg = isLightColor(fallbackBg) ? '#1E1E1E' : '#E8E8E6'
+
+  return (
+    <div
+      ref={rowRef}
+      onPointerEnter={updateSpotlight}
+      onPointerMove={updateSpotlight}
+      onPointerLeave={hideSpotlight}
+      className="group relative flex flex-col gap-4 overflow-hidden py-6 transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-4 md:py-7"
+    >
+      <span
+        ref={spotRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out"
+        style={{
+          background:
+            theme === 'ink'
+              ? 'radial-gradient(360px circle at var(--row-spot-x, 50%) var(--row-spot-y, 50%), rgba(232, 232, 230, 0.08), rgba(232, 232, 230, 0.025) 45%, transparent 75%)'
+              : 'radial-gradient(360px circle at var(--row-spot-x, 50%) var(--row-spot-y, 50%), rgba(30, 30, 30, 0.06), rgba(30, 30, 30, 0.02) 45%, transparent 75%)',
+        }}
+      />
+
+      <TransitionLink
+        to={'/projects/' + project.slug}
+        cursor="view"
+        className="relative z-[1] flex min-w-0 flex-1 items-center gap-4 md:gap-6"
+      >
+        <span className="tabular hidden shrink-0 font-mono text-xs tracking-index text-ink-muted sm:inline">
+          {project.index}
+        </span>
+
+        <div className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-md border border-line-hairline bg-surface sm:w-28 md:w-32">
+          {ready && project.imageSrc ? (
+            <img
+              src={project.imageSrc}
+              alt={project.title}
+              draggable={false}
+              decoding="async"
+              className="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div
+              className="flex h-full w-full items-center justify-center font-sculpt text-xl font-extrabold tracking-sculpt"
+              style={{ backgroundColor: fallbackBg, color: fallbackFg }}
+            >
+              {project.index}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <span className="block font-display text-xl font-semibold leading-tight tracking-tightest text-ink transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl md:text-3xl">
+            {project.title}
+          </span>
+          <span className="mt-1.5 block max-w-xl font-sans text-sm leading-relaxed text-ink-secondary md:text-[15px]">
+            {project.tagline}
+          </span>
+        </div>
+      </TransitionLink>
+
+      <div className="relative z-[1] flex shrink-0 flex-wrap items-center gap-4 sm:pl-0">
+        <span className="font-sans text-xs font-medium tracking-[-0.01em] text-ink-secondary">
+          {project.category}
+        </span>
+        <span className="tabular font-mono text-[11px] tracking-index text-ink-muted">
+          {project.year}
+        </span>
+        <TransitionLink
+          to={'/projects/' + project.slug}
+          cursor="view"
+          ariaLabel={'Open ' + project.title}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-hairline text-ink transition-all duration-200 group-hover:border-line-strong group-hover:bg-inverted group-hover:text-ink-inverted"
+        >
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </TransitionLink>
+      </div>
+    </div>
+  )
+}
 
 export function Projects(): ReactElement {
   const { navigateWithCurtain } = useTransition()
@@ -60,7 +186,7 @@ export function Projects(): ReactElement {
                   caption={project.category}
                   accent={project.accent}
                   imageSrc={project.imageSrc}
-                  height={400}
+                  height={352}
                   onClick={() => navigateWithCurtain('/projects/' + project.slug)}
                 />
                 <div className="mt-5 flex items-baseline justify-between gap-4">
@@ -112,45 +238,7 @@ export function Projects(): ReactElement {
           {PROJECTS.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.04}>
               <li>
-                <div className="group flex flex-col gap-4 py-6 transition-colors hover:bg-surface/60 sm:flex-row sm:items-center sm:justify-between sm:px-4 md:py-7">
-                  <TransitionLink
-                    to={'/projects/' + project.slug}
-                    cursor="view"
-                    className="flex min-w-0 flex-1 items-baseline gap-4 md:gap-6"
-                  >
-                    <span className="tabular shrink-0 font-mono text-xs tracking-index text-ink-muted">
-                      {project.index}
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block font-display text-2xl font-semibold leading-tight tracking-tightest text-ink transition-transform duration-300 group-hover:translate-x-1 md:text-3xl">
-                        {project.title}
-                      </span>
-                      <span className="mt-1.5 block max-w-xl font-sans text-sm leading-relaxed text-ink-secondary md:text-[15px]">
-                        {project.tagline}
-                      </span>
-                    </div>
-                  </TransitionLink>
-
-                  <div className="flex shrink-0 flex-wrap items-center gap-4 pl-8 sm:pl-0">
-                    <span
-                      className="rounded-full px-3 py-1 font-mono text-[10px] tracking-index text-ink"
-                      style={{ backgroundColor: project.accentSoft }}
-                    >
-                      {project.category.toUpperCase()}
-                    </span>
-                    <span className="tabular font-mono text-[11px] tracking-index text-ink-muted">
-                      {project.year}
-                    </span>
-                    <TransitionLink
-                      to={'/projects/' + project.slug}
-                      cursor="view"
-                      ariaLabel={'Open ' + project.title}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-hairline text-ink transition-all duration-200 group-hover:border-line-strong group-hover:bg-inverted group-hover:text-ink-inverted"
-                    >
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </TransitionLink>
-                  </div>
-                </div>
+                <ProjectListRow project={project} />
               </li>
             </Reveal>
           ))}

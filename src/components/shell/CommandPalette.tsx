@@ -5,15 +5,16 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  FlaskConical,
   FolderKanban,
   Github,
   Home,
   Instagram,
+  Keyboard,
   Layers,
   Linkedin,
   Mail,
   Moon,
+  NotebookPen,
   Search,
   Sun,
   User,
@@ -21,6 +22,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { useSmoothScroll } from '../../context/SmoothScrollContext'
 import { useTheme } from '../../context/ThemeContext'
+import { useToast } from '../../context/ToastContext'
 import { useTransition } from '../../context/TransitionContext'
 import { CONTACT_INFO, PROJECTS } from '../../data/portfolioData'
 import { MOTION } from '../../types/portfolio'
@@ -90,6 +92,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
 
   const { navigateWithCurtain } = useTransition()
   const { isInk, toggleTheme } = useTheme()
+  const { showToast } = useToast()
   const { setLocked } = useSmoothScroll()
 
   const handleCopyEmail = useCallback((): void => {
@@ -98,13 +101,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
         return
       }
       setCopied(true)
+      showToast('Email copied')
       window.clearTimeout(copyTimerRef.current)
       copyTimerRef.current = window.setTimeout(() => {
         setCopied(false)
         onClose()
       }, 900)
     })
-  }, [onClose])
+  }, [onClose, showToast])
 
   const allItems = useMemo<CommandItem[]>(() => {
     const routes: CommandItem[] = [
@@ -145,15 +149,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
         },
       },
       {
-        id: 'route-lab',
+        id: 'route-notes',
         group: 'Navigate',
-        label: 'Lab',
-        hint: '03 · Playground',
-        keywords: 'lab playground experiments widgets interactive',
-        icon: FlaskConical,
+        label: 'Notes',
+        hint: '03 · Log & learnings',
+        keywords: 'notes log learning bugs ai tools journal',
+        icon: NotebookPen,
         onSelect: () => {
           onClose()
-          navigateWithCurtain('/lab')
+          navigateWithCurtain('/notes')
         },
       },
       {
@@ -201,7 +205,9 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
         keywords: 'theme mode paper ink light dark flip toggle',
         icon: isInk ? Sun : Moon,
         onSelect: () => {
+          const currentlyInk = document.documentElement.getAttribute('data-theme') === 'ink'
           toggleTheme()
+          showToast(currentlyInk ? 'Switched to Paper mode' : 'Switched to Ink mode')
           onClose()
         },
       },
@@ -213,6 +219,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
         keywords: 'copy email mail address clipboard contact',
         icon: copied ? Check : Copy,
         onSelect: handleCopyEmail,
+      },
+      {
+        id: 'action-shortcuts',
+        group: 'Actions',
+        label: 'Keyboard shortcuts',
+        hint: '?',
+        keywords: 'keyboard shortcuts keys help hotkeys modal',
+        icon: Keyboard,
+        onSelect: () => {
+          onClose()
+          window.dispatchEvent(new Event('st-open-shortcuts'))
+        },
       },
     ]
 
@@ -259,7 +277,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): ReactEle
     ]
 
     return [...routes, ...projectItems, ...actions, ...links]
-  }, [copied, handleCopyEmail, isInk, navigateWithCurtain, onClose, toggleTheme])
+  }, [copied, handleCopyEmail, isInk, navigateWithCurtain, onClose, showToast, toggleTheme])
 
   const filteredItems = useMemo<CommandItem[]>(() => {
     const trimmed = query.trim().toLowerCase()

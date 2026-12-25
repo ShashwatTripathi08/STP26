@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { RotateCcw } from 'lucide-react'
+import { BadgeCheck, Fingerprint, RotateCcw } from 'lucide-react'
 import { ReflectiveCard } from '../ui/ReflectiveCard'
 import { useNearViewport } from '../../hooks/useNearViewport'
-import { CONTACT_INFO } from '../../data/portfolioData'
+import { CONTACT_INFO, PORTRAIT_ASSETS } from '../../data/portfolioData'
 
 const CARD_WIDTH = 240
-const CARD_HEIGHT = 320
+const CARD_HEIGHT = 336
 const STRAP_LENGTH = 44
-const STAGE_HEIGHT = 398
+const STAGE_HEIGHT = 414
 const CLIP_OFFSET_Y = -CARD_HEIGHT / 2 + 10
 
 interface DragState {
@@ -64,6 +64,7 @@ export function StudioLanyard(): ReactElement {
     vy: 0,
   })
   const [dragging, setDragging] = useState<boolean>(false)
+  const [photoFailed, setPhotoFailed] = useState<boolean>(false)
 
   const physicsActive = near && !reduceMotion
 
@@ -332,7 +333,93 @@ export function StudioLanyard(): ReactElement {
       idValue={CONTACT_INFO.city}
       width={CARD_WIDTH}
       height={CARD_HEIGHT}
-    />
+      className="group"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex items-center justify-between gap-2 text-[11px] leading-none">
+          <span className="inline-flex items-center gap-1 font-sans font-medium [color:var(--rc-ink)]">
+            <BadgeCheck size={13} strokeWidth={1.9} aria-hidden="true" />
+            Builder
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] [color:var(--rc-muted)]">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: 'var(--rc-status)' }}
+            />
+            Building
+          </span>
+        </div>
+
+        <div
+          className="relative mt-2.5 aspect-[4/3] w-full overflow-hidden rounded-[12px]"
+          style={{
+            boxShadow:
+              'inset 0 0 0 1px var(--rc-rim), inset 0 1px 0 var(--rc-rim-highlight), 0 6px 14px -10px rgba(0,0,0,0.45)',
+            backgroundColor: 'var(--rc-base)',
+          }}
+        >
+          {photoFailed ? (
+            <div className="flex h-full w-full items-center justify-center">
+              <span className="font-sculpt text-3xl font-extrabold tracking-sculpt [color:var(--rc-muted)]">
+                ST
+              </span>
+            </div>
+          ) : (
+            <img
+              src={PORTRAIT_ASSETS.studioIdPhoto}
+              alt="Shashwat Tripathi studio pass portrait"
+              draggable={false}
+              decoding="async"
+              onError={() => setPhotoFailed(true)}
+              className="h-full w-full select-none object-cover object-top grayscale-[80%] contrast-[1.06] transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+            />
+          )}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+            style={{
+              boxShadow: 'inset 0 0 0 1px var(--rc-rim), inset 0 1px 0 var(--rc-rim-highlight)',
+            }}
+          />
+        </div>
+
+        <div className="mt-auto pt-3">
+          <h3 className="m-0 font-sans text-[17px] font-semibold leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)]">
+            {CONTACT_INFO.name}
+          </h3>
+          <p className="mt-1 font-sans text-[11px] leading-[1.3] [color:var(--rc-muted)]">
+            Computer Engineering · AI &amp; ML
+          </p>
+        </div>
+
+        <div
+          className="mt-2.5 flex items-end justify-between gap-3 pt-2"
+          style={{ borderTop: '1px solid var(--rc-rim)' }}
+        >
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="font-mono text-[9px] uppercase tracking-[0.1em] [color:var(--rc-muted)]">
+              Based in
+            </span>
+            <span className="truncate font-mono text-[11px] leading-[1.3] tracking-[0.02em] [color:var(--rc-ink)]">
+              {CONTACT_INFO.city}
+            </span>
+          </div>
+          <span
+            aria-hidden="true"
+            className="relative flex h-7 w-7 flex-none items-center justify-center"
+            style={{
+              borderRadius: '8px',
+              background: 'var(--rc-tile)',
+              boxShadow:
+                'var(--rc-tile-shadow), inset 0 0 0 1px var(--rc-tile-edge), inset 0 1px 0 var(--rc-tile-highlight)',
+              color: 'var(--rc-muted)',
+            }}
+          >
+            <Fingerprint size={14} strokeWidth={1.7} />
+          </span>
+        </div>
+      </div>
+    </ReflectiveCard>
   )
 
   if (!physicsActive) {

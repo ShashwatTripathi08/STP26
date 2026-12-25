@@ -12,19 +12,21 @@ import { Loader, hasSeenLoader } from './components/shell/Loader'
 import { NavigationPill } from './components/shell/NavigationPill'
 import { RegistrationGrid } from './components/shell/RegistrationGrid'
 import { ScrollProgressRail } from './components/shell/ScrollProgressRail'
+import { ShortcutsModal } from './components/shell/ShortcutsModal'
 import { BackgroundReactProvider } from './context/BackgroundReactContext'
 import { SmoothScrollProvider } from './context/SmoothScrollContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { ToastProvider } from './context/ToastContext'
 import { TransitionProvider } from './context/TransitionContext'
 import { About } from './pages/About'
 import { Connect } from './pages/Connect'
 
-const Lab = lazy(() => import('./pages/Lab'))
+const Notes = lazy(() => import('./pages/Notes'))
 
-function LabFallback(): ReactElement {
+function NotesFallback(): ReactElement {
   return (
     <main className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-stage items-center justify-center px-[var(--page-gutter)] pt-28">
-      <p className="font-mono text-[11px] tracking-index text-ink-muted">LOADING LAB</p>
+      <p className="font-mono text-[11px] tracking-index text-ink-muted">LOADING NOTES</p>
     </main>
   )
 }
@@ -103,13 +105,14 @@ function AppRoutes(): ReactElement {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route
-          path="/lab"
+          path="/notes"
           element={
-            <Suspense fallback={<LabFallback />}>
-              <Lab />
+            <Suspense fallback={<NotesFallback />}>
+              <Notes />
             </Suspense>
           }
         />
+        <Route path="/lab" element={<Navigate to="/notes" replace />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
@@ -139,30 +142,33 @@ export default function App(): ReactElement {
 
   return (
     <ThemeProvider>
-      <SmoothScrollProvider>
-        <BackgroundReactProvider>
-          <BrowserRouter>
-            <TransitionProvider>
-              <div className="paper-grain" aria-hidden="true" />
-              <RegistrationGrid />
-              <CustomCursor />
-              <ScrollProgressRail />
+      <ToastProvider>
+        <SmoothScrollProvider>
+          <BackgroundReactProvider>
+            <BrowserRouter>
+              <TransitionProvider>
+                <div className="paper-grain" aria-hidden="true" />
+                <RegistrationGrid />
+                <CustomCursor />
+                <ScrollProgressRail />
 
-              <div className="relative z-10 flex min-h-screen flex-col">
-                <div className="flex-1">
-                  <AppRoutes />
+                <div className="relative z-10 flex min-h-screen flex-col">
+                  <div className="flex-1">
+                    <AppRoutes />
+                  </div>
+                  <FooterSandbox />
                 </div>
-                <FooterSandbox />
-              </div>
 
-              <NavigationPill onOpenPalette={() => setPaletteOpen(true)} />
-              <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+                <NavigationPill onOpenPalette={() => setPaletteOpen(true)} />
+                <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+                <ShortcutsModal />
 
-              {showLoader ? <Loader onComplete={() => setShowLoader(false)} /> : null}
-            </TransitionProvider>
-          </BrowserRouter>
-        </BackgroundReactProvider>
-      </SmoothScrollProvider>
+                {showLoader ? <Loader onComplete={() => setShowLoader(false)} /> : null}
+              </TransitionProvider>
+            </BrowserRouter>
+          </BackgroundReactProvider>
+        </SmoothScrollProvider>
+      </ToastProvider>
     </ThemeProvider>
   )
 }

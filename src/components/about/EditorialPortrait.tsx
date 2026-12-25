@@ -22,7 +22,7 @@ const RADIUS_SPRING = { stiffness: 220, damping: 28, mass: 0.6 }
 const MAX_TILT_DEG = 3
 
 const PORTRAIT_FRAME_STYLE = {
-  transform: 'scale(1.09)',
+  transform: 'scale(1.02)',
   transformOrigin: '50% 100%',
 } as const
 
@@ -118,7 +118,7 @@ export function EditorialPortrait({
         role="img"
         aria-label={alt}
         className={
-          'relative flex aspect-[768/1024] w-full items-center justify-center ' + className
+          'relative flex aspect-[768/794] w-full items-center justify-center ' + className
         }
       >
         <span className="font-sculpt text-[clamp(4rem,10vw,7rem)] font-extrabold leading-none tracking-sculpt text-ink/25">
@@ -133,7 +133,7 @@ export function EditorialPortrait({
       <div
         role="img"
         aria-label={alt}
-        className={'group relative aspect-[768/1024] w-full overflow-hidden ' + className}
+        className={'group relative aspect-[768/794] w-full overflow-hidden ' + className}
       >
         <img
           src={src}
@@ -174,7 +174,7 @@ export function EditorialPortrait({
       onPointerLeave={deactivateLens}
       onPointerUp={deactivateLens}
       onPointerCancel={deactivateLens}
-      className={'relative aspect-[768/1024] w-full touch-pan-y select-none ' + className}
+      className={'relative aspect-[768/794] w-full touch-pan-y select-none ' + className}
       style={{ perspective: '1100px' }}
     >
       <motion.div
@@ -226,7 +226,7 @@ export function EditorialPortrait({
             maskPosition: 'bottom center',
             WebkitMaskRepeat: 'no-repeat',
             maskRepeat: 'no-repeat',
-            transform: 'scale(1.09)',
+            transform: 'scale(1.02)',
             transformOrigin: '50% 100%',
             background: sheenBackground,
           }}

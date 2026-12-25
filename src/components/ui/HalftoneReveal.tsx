@@ -19,8 +19,8 @@ export interface HalftoneRevealProps {
 export function HalftoneReveal({
   src,
   alt,
-  cellSize = 6,
-  revealRadius = 170,
+  cellSize = 5,
+  revealRadius = 185,
   className = '',
 }: HalftoneRevealProps): ReactElement {
   const { palette } = useTheme()
@@ -31,7 +31,12 @@ export function HalftoneReveal({
   const live = status === 'ready' && near && !reduceMotion
   const fallback =
     status === 'ready' ? (
-      <img src={src} alt={alt} draggable={false} className="h-full w-full object-cover grayscale" />
+      <img
+        src={src}
+        alt={alt}
+        draggable={false}
+        className="h-full w-full object-cover object-right-bottom grayscale"
+      />
     ) : status === 'error' ? (
       <PortraitFallback src={src} alt={alt} status={status} />
     ) : null
@@ -59,7 +64,7 @@ export function HalftoneReveal({
             accentColor={palette.ink}
             paperColor={palette.paper}
             invert={false}
-            contrast={1.15}
+            contrast={1.12}
             revealRadius={pointerFine ? revealRadius : 120}
             softness={0.7}
             linger={1.4}

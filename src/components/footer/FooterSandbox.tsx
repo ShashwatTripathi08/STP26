@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import { ExternalLink, TransitionLink } from '../TransitionLink'
+import { useToast } from '../../context/ToastContext'
 import { CONTACT_INFO } from '../../data/portfolioData'
 import { useMumbaiClock } from '../../hooks/useMumbaiClock'
 import type { RoutePath } from '../../types/portfolio'
@@ -9,12 +11,64 @@ const FOOTER_LINKS: { to: RoutePath; label: string }[] = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
-  { to: '/lab', label: 'Lab' },
+  { to: '/notes', label: 'Notes' },
   { to: '/connect', label: 'Connect' },
 ]
 
+async function copyEmailText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    return fallbackCopyEmail(text)
+  }
+  return fallbackCopyEmail(text)
+}
+
+function fallbackCopyEmail(text: string): boolean {
+  try {
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(textarea)
+    return ok
+  } catch {
+    return false
+  }
+}
+
 export function FooterSandbox(): ReactElement {
   const clock = useMumbaiClock()
+  const { showToast } = useToast()
+  const [copied, setCopied] = useState<boolean>(false)
+  const resetTimerRef = useRef<number>(0)
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(resetTimerRef.current)
+    }
+  }, [])
+
+  const handleCopyEmail = (): void => {
+    void copyEmailText(CONTACT_INFO.email).then((ok) => {
+      if (!ok) {
+        return
+      }
+      setCopied(true)
+      showToast('Email copied')
+      window.clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = window.setTimeout(() => {
+        setCopied(false)
+      }, 1800)
+    })
+  }
 
   return (
     <footer
@@ -27,14 +81,30 @@ export function FooterSandbox(): ReactElement {
             Computer Engineering (AI &amp; ML) student in Mumbai, building clean, intentional web
             interfaces.
           </p>
-          <a
-            href={`mailto:${CONTACT_INFO.email}`}
-            data-cursor="link"
-            className="inline-flex w-fit shrink-0 items-center gap-1.5 font-sans text-[15px] font-medium text-ink underline-offset-4 transition-colors hover:underline"
-          >
-            {CONTACT_INFO.email}
-            <ArrowUpRight size={15} strokeWidth={1.85} aria-hidden="true" />
-          </a>
+          <div className="inline-flex w-fit shrink-0 items-center gap-2">
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              data-cursor="link"
+              className="inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-ink underline-offset-4 transition-colors hover:underline"
+            >
+              {CONTACT_INFO.email}
+              <ArrowUpRight size={15} strokeWidth={1.85} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              title="Copy email"
+              data-cursor="link"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-line-hairline text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+            >
+              {copied ? (
+                <Check size={13} strokeWidth={1.9} aria-hidden="true" />
+              ) : (
+                <Copy size={13} strokeWidth={1.8} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
