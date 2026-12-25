@@ -27,7 +27,7 @@ const SHEET_COLOR = '#D8D8D5'
 const LIP_COLOR = '#F0F0ED'
 const SHEET_INK = '#1E1E1E'
 
-const SECTION_ROUTES: RoutePath[] = ['/about', '/projects', '/lab', '/connect']
+const SECTION_ROUTES: RoutePath[] = ['/about', '/projects', '/notes', '/connect']
 
 function routeLabelFor(to: string): string {
   const cleanPath = to.split('?')[0].split('#')[0]

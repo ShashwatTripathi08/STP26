@@ -30,15 +30,6 @@ export function RegistrationGrid(): ReactElement {
         className="crop-mark opacity-35"
         style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))', right: 'var(--page-gutter)' }}
       />
-
-      <span
-        className="absolute hidden h-px w-3 bg-[var(--ink-muted)] opacity-35 md:block"
-        style={{ top: '50%', left: 'calc(var(--page-gutter) - 0.5rem)' }}
-      />
-      <span
-        className="absolute hidden h-px w-3 bg-[var(--ink-muted)] opacity-35 md:block"
-        style={{ top: '50%', right: 'calc(var(--page-gutter) - 0.5rem)' }}
-      />
     </div>
   )
 }

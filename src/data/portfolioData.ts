@@ -5,6 +5,8 @@ import type {
   ContactInfo,
   CurrentlyBuildingItem,
   LearningTrack,
+  NoteEntry,
+  NowStatus,
   PortraitAssets,
   ProjectItem,
   ProjectSlug,
@@ -16,7 +18,7 @@ export const ROUTE_LABELS: Record<RoutePath, string> = {
   '/': '00 · HOME',
   '/about': '01 · ABOUT',
   '/projects': '02 · PROJECTS',
-  '/lab': '03 · LAB',
+  '/notes': '03 · NOTES',
   '/connect': '04 · CONNECT',
 }
 
@@ -43,6 +45,7 @@ export const SOCIAL_LINKS: SocialLinks = {
 export const PORTRAIT_ASSETS: PortraitAssets = {
   primary: '/assets/portrait-1.png',
   secondary: '/assets/portrait-2.png',
+  studioIdPhoto: '/assets/studio-id-photo.jpg',
   primarySourceLink: 'https://photos.app.goo.gl/D2Jzb1ZWGwCqB5i29',
   secondarySourceLink: 'https://photos.app.goo.gl/8Nqf8mxT1puVB5YN9',
 }
@@ -53,9 +56,9 @@ export const HERO_COPY = {
   eyebrow: 'Portfolio · 2026-27',
   role: 'Computer Engineering · AI & ML',
   intro:
-    "I'm a Computer Engineering student in Mumbai. I'm learning AI and ML, and I like building web interfaces that feel smooth and quiet.",
+    'Computer Engineering student in Mumbai. Learning AI & ML, building calm, fast web interfaces.',
   primaryCta: 'See the work',
-  secondaryCta: 'Say hello',
+  secondaryCta: 'Get in touch',
   portraitAlt: 'Shashwat looking over his shoulder from a desk piled with notes',
 }
 
@@ -129,10 +132,10 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Tutorial steps', value: '3' },
     ],
     primaryLanguage: 'JavaScript',
-    repoName: 'BolKhata_Hackathon_Project2',
-    repoUrl: 'https://github.com/ShashwatTripathi08/BolKhata_Hackathon_Project2',
+    repoName: 'BolKhata_P2',
+    repoUrl: 'https://github.com/ShashwatTripathi08/BolKhata_P2',
     repoVerified: true,
-    liveUrl: 'https://shashwattripathi08.github.io/BolKhata_Hackathon_Project2/',
+    liveUrl: 'https://shashwattripathi08.github.io/BolKhata_P2/',
     imageSrc: '/assets/projects/bol-khata.jpg',
   },
   {
@@ -166,8 +169,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Pipeline steps', value: '5' },
     ],
     primaryLanguage: 'Python',
-    repoName: 'Heisenbug_agent',
-    repoUrl: 'https://github.com/ShashwatTripathi08/Heisenbug_agent',
+    repoName: 'HeisenbugAI_P1',
+    repoUrl: 'https://github.com/ShashwatTripathi08/HeisenbugAI_P1',
     repoVerified: true,
     liveUrl: null,
     imageSrc: '/assets/projects/heisenbug-ai.jpg',
@@ -203,8 +206,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Typefaces', value: '5' },
     ],
     primaryLanguage: 'TypeScript',
-    repoName: 'Portfolio_Shashwat_Tripathi',
-    repoUrl: 'https://github.com/ShashwatTripathi08/Portfolio_Shashwat_Tripathi',
+    repoName: 'STPortfolio_P4',
+    repoUrl: 'https://github.com/ShashwatTripathi08/STPortfolio_P4',
     repoVerified: true,
     liveUrl: null,
     imageSrc: '/assets/projects/this-portfolio.jpg',
@@ -237,6 +240,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'Writing C to see what memory looks like without anything hiding it.',
     language: 'C',
     repoUrl: 'https://github.com/ShashwatTripathi08/C_Learning_Journey',
+    detail:
+      'Working through pointers, arrays, strings, and manual memory allocation by writing small programs from scratch.',
+    milestone: 'Comfortable tracing pointer arithmetic and basic heap allocation.',
   },
   {
     id: 'java',
@@ -244,6 +250,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'Object-oriented thinking, one small program at a time.',
     language: 'Java',
     repoUrl: 'https://github.com/ShashwatTripathi08/Java_Learning_Journey',
+    detail:
+      'Practising classes, inheritance, collections, and console programs to get a clear mental model of OOP.',
+    milestone: 'Building multi-class exercises with clean encapsulation and input handling.',
   },
   {
     id: 'python',
@@ -251,6 +260,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'The language most of the AI world speaks, so I am getting fluent.',
     language: 'Python',
     repoUrl: null,
+    detail:
+      'Using Python for scripting, small utilities, and reading data pipelines without fighting syntax.',
+    milestone: 'Built the Streamlit and Gemini pipeline for Heisenbug AI.',
   },
   {
     id: 'typescript',
@@ -258,6 +270,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'Typed UI code that tells me I am wrong before the browser does.',
     language: 'TypeScript',
     repoUrl: null,
+    detail:
+      'Typing props, contexts, and state updates in strict mode so refactors break at compile time instead of runtime.',
+    milestone: 'Keeping STPortfolio_P4 compiling cleanly under strict TypeScript.',
   },
   {
     id: 'ai-ml',
@@ -265,6 +280,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'Starting with the basics so the new papers make sense when they land.',
     language: 'Python',
     repoUrl: null,
+    detail:
+      'Focusing on core math intuition, how models take inputs, and testing multimodal APIs on real messy problems.',
+    milestone: 'Experimenting with vision prompts and local rule-based parsing side by side.',
   },
   {
     id: 'ui-craft',
@@ -272,6 +290,9 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     note: 'Easing curves, spring physics and the details people feel without noticing.',
     language: 'CSS',
     repoUrl: null,
+    detail:
+      'Tuning spring stiffness, reduced-motion fallbacks, contrast in both light and dark modes, and typography rhythm.',
+    milestone: 'Refining spacing, dot grids, and interaction feedback across this site.',
   },
 ]
 
@@ -370,8 +391,112 @@ export const CONNECT_TOPICS: ConnectTopic[] = [
   {
     id: 'hello',
     label: 'Just saying hi',
-    prompt: 'No agenda needed. Say hello.',
+    prompt: 'No agenda needed. Drop a note.',
     subject: 'Hello',
+  },
+]
+
+export const NOW_STATUS: NowStatus = {
+  label: 'Active focus',
+  items: ['Refining STPortfolio_P4', 'BolKhata v2 voice UX', 'AI & ML fundamentals'],
+}
+
+export const BUILD_NOTES: NoteEntry[] = [
+  {
+    id: 'strict-ts-habits',
+    date: 'Dec 2026',
+    category: 'Learning',
+    title: 'Keeping strict TypeScript enabled from day one',
+    summary:
+      'Turning on noUnusedLocals and noImplicitReturns catches dead imports and half-finished branches early.',
+    detail:
+      'While refactoring STPortfolio_P4 into separate pages and contexts, strict checks caught props I forgot to remove and nullable refs before I even opened the browser. It feels slower for ten minutes and saves an hour later.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/STPortfolio_P4',
+    linkLabel: 'STPortfolio_P4',
+  },
+  {
+    id: 'theme-flash-before-paint',
+    date: 'Dec 2026',
+    category: 'Bugs solved',
+    title: 'Fixing the light and dark flash on reload',
+    summary:
+      'Reading the saved Paper or Ink theme from data-theme before React mounts stopped the blink.',
+    detail:
+      'At first the site always painted in Paper mode and flipped to Ink a frame later once state loaded. Reading the root attribute directly and only enabling the transition class during toggles kept reloads calm and steady.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/STPortfolio_P4',
+    linkLabel: 'STPortfolio_P4',
+  },
+  {
+    id: 'hinglish-local-parser',
+    date: 'Nov 2026',
+    category: 'Bugs solved',
+    title: 'Parsing Hinglish amounts without an API call',
+    summary:
+      'Splitting spoken lines on words like "aur" and mapping Hindi number words locally kept Bol Khata instant.',
+    detail:
+      'Phrases like "dedh sau" or "aadha packet" trip up basic digit regexes. Mapping common fractions and number words in a small local dictionary, plus fuzzy-matching customer names, handled everyday speech inside the browser with no backend.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/BolKhata_P2',
+    linkLabel: 'BolKhata_P2',
+  },
+  {
+    id: 'double-entry-guard',
+    date: 'Nov 2026',
+    category: 'Bugs solved',
+    title: 'Stopping accidental double voice entries',
+    summary:
+      'A 30-second duplicate guard and push-to-talk mic prevented repeat taps from doubling a ledger entry.',
+    detail:
+      'Early tests showed how easy it is to record the same credit line twice when a mic stays open or lags. Switching to push-to-talk, adding spoken readback, and catching repeats inside 30 seconds kept the ledger trustworthy.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/BolKhata_P2',
+    linkLabel: 'BolKhata_P2',
+  },
+  {
+    id: 'c-pointers-mental-model',
+    date: 'Nov 2026',
+    category: 'Learning',
+    title: 'Drawing memory boxes before writing C pointers',
+    summary:
+      'Sketching addresses and values on paper made pointer swaps and array indexing click faster.',
+    detail:
+      'Writing small programs without garbage collection forces you to track what lives on the stack and what you allocated yourself. Most bugs disappeared once I traced the actual addresses step by step instead of guessing.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/C_Learning_Journey',
+    linkLabel: 'C_Learning_Journey',
+  },
+  {
+    id: 'raw-bytes-over-ocr',
+    date: 'Oct 2026',
+    category: 'AI tools',
+    title: 'Skipping OCR and sending raw scan bytes to Gemini',
+    summary:
+      'Traditional OCR mangled brackets and indentation before the model ever saw the code.',
+    detail:
+      'In Heisenbug AI, running a separate OCR step turned semicolons into colons and braces into pipes. Sending the raw file bytes straight to Gemini Flash let the vision model read layout directly and fix broken snippets in one pass.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/HeisenbugAI_P1',
+    linkLabel: 'HeisenbugAI_P1',
+  },
+  {
+    id: 'structured-note-prompts',
+    date: 'Oct 2026',
+    category: 'AI tools',
+    title: 'Sorting messy notes into strict output buckets',
+    summary:
+      'Asking for theory, formulas, and code separately gave cleaner study sheets than open-ended summaries.',
+    detail:
+      'Building Heisenbug AI in four days showed how vague prompts return long walls of text. Giving the model three clear output headings and asking for copy-ready code blocks turned noisy scans into notes you can actually search.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/HeisenbugAI_P1',
+    linkLabel: 'HeisenbugAI_P1',
+  },
+  {
+    id: 'java-oop-small-programs',
+    date: 'Oct 2026',
+    category: 'Learning',
+    title: 'Practising OOP with small, readable Java classes',
+    summary:
+      'Splitting simple exercises into separate classes taught more about boundaries than one huge main method.',
+    detail:
+      'Instead of jumping straight to frameworks, I keep small standalone programs together in one repo. Seeing where state belongs and keeping methods short makes reading my own code a week later much easier.',
+    repoUrl: 'https://github.com/ShashwatTripathi08/Java_Learning_Journey',
+    linkLabel: 'Java_Learning_Journey',
   },
 ]
 

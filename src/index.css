@@ -169,8 +169,8 @@ video {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
-  background-size: calc(100% / var(--grid-columns)) 100%;
+  background-image: radial-gradient(circle, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 .crop-mark {

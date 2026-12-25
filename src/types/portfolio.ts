@@ -2,7 +2,7 @@ export type ThemeMode = 'paper' | 'ink'
 
 export type CursorVariant = 'default' | 'link' | 'view' | 'drag' | 'text' | 'hidden'
 
-export type RoutePath = '/' | '/about' | '/projects' | '/lab' | '/connect'
+export type RoutePath = '/' | '/about' | '/projects' | '/notes' | '/connect'
 
 export type ProjectSlug =
   | 'tcet-iste-webapp'
@@ -58,6 +58,26 @@ export interface LearningTrack {
   note: string
   language: string
   repoUrl: string | null
+  detail?: string
+  milestone?: string
+}
+
+export type NoteCategory = 'Learning' | 'Bugs solved' | 'AI tools'
+
+export interface NoteEntry {
+  id: string
+  date: string
+  category: NoteCategory
+  title: string
+  summary: string
+  detail: string
+  repoUrl?: string
+  linkLabel?: string
+}
+
+export interface NowStatus {
+  label: string
+  items: string[]
 }
 
 export interface ConnectTopic {
@@ -96,6 +116,7 @@ export interface ContactInfo extends SocialLinks {
 export interface PortraitAssets {
   primary: string
   secondary: string
+  studioIdPhoto: string
   primarySourceLink: string
   secondarySourceLink: string
 }

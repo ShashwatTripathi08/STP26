@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { motion } from 'framer-motion'
-import { FlaskConical, FolderKanban, Home, Mail, Moon, Search, Sun, User } from 'lucide-react'
+import { FolderKanban, Home, Mail, Moon, NotebookPen, Search, Sun, User } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import { useBackgroundReact } from '../../context/BackgroundReactContext'
@@ -19,7 +19,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/about', label: 'About', icon: User },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
-  { to: '/lab', label: 'Lab', icon: FlaskConical },
+  { to: '/notes', label: 'Notes', icon: NotebookPen },
   { to: '/connect', label: 'Connect', icon: Mail },
 ]
 
@@ -63,7 +63,7 @@ export function NavigationPill({ onOpenPalette }: NavigationPillProps): ReactEle
                 title={item.label}
                 data-cursor="link"
                 className={
-                  'relative flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-200 sm:px-3 ' +
+                  'relative flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium transition-colors duration-200 sm:px-3 ' +
                   (active
                     ? 'text-[var(--ink-inverted)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]')
@@ -79,7 +79,7 @@ export function NavigationPill({ onOpenPalette }: NavigationPillProps): ReactEle
                   />
                 ) : null}
                 <Icon size={15} strokeWidth={1.85} className="relative z-10 shrink-0" aria-hidden="true" />
-                <span className="relative z-10 hidden font-mono tracking-[0.06em] sm:inline">
+                <span className="relative z-10 hidden font-sans text-[12px] font-medium tracking-[-0.01em] sm:inline">
                   {item.label}
                 </span>
               </button>

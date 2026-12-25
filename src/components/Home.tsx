@@ -1,26 +1,35 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { CurrentlyBuildingStrip } from './CurrentlyBuildingStrip'
+import { AmbientGlow } from './home/AmbientGlow'
 import { DepthText } from './ui/DepthText'
-import { EncryptedText } from './ui/EncryptedText'
 import { FlexCarousel } from './ui/FlexCarousel'
-import { HeatwaveCanvas } from './ui/HeatwaveCanvas'
 import { HeroPortrait } from './HeroPortrait'
-import { HoverStrip } from './HoverStrip'
 import { MagneticWrap } from './ui/MagneticWrap'
 import { PageShell, Reveal, SectionLabel } from './PageShell'
 import { BUTTON_OUTLINE, BUTTON_PRIMARY, TransitionLink } from './TransitionLink'
-import { CONTACT_INFO, HERO_COPY, PROJECTS, SITE_TITLE } from '../data/portfolioData'
+import { CONTACT_INFO, HERO_COPY, NOW_STATUS, PROJECTS, SITE_TITLE } from '../data/portfolioData'
 import { useMumbaiClock } from '../hooks/useMumbaiClock'
 import { useSiteReady } from '../hooks/useSiteReady'
 import { MOTION } from '../types/portfolio'
 
-const HERO_SIZE = 'clamp(2.6rem, 6.4vw, 7rem)'
+const HERO_SIZE = 'clamp(2.65rem, 6.2vw, 7rem)'
 
 export function Home(): ReactElement {
   const ready = useSiteReady()
   const clock = useMumbaiClock()
+  const [statusIndex, setStatusIndex] = useState<number>(0)
+
+  const activeFocus = NOW_STATUS.items[statusIndex % NOW_STATUS.items.length] ?? NOW_STATUS.label
+
+  const cycleStatus = (): void => {
+    if (NOW_STATUS.items.length === 0) {
+      return
+    }
+    setStatusIndex((current) => (current + 1) % NOW_STATUS.items.length)
+  }
 
   const rise = (delay: number): { initial: { y: string }; animate: { y: string }; transition: object } => ({
     initial: { y: '110%' },
@@ -30,43 +39,31 @@ export function Home(): ReactElement {
 
   return (
     <PageShell title={SITE_TITLE}>
-      <section className="relative grid min-h-[calc(100svh-3rem)] items-end gap-6 md:grid-cols-[1.16fr_0.84fr]">
+      <section className="relative flex min-h-[calc(100svh-3rem)] flex-col justify-between gap-4 md:flex-row md:items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0"
-          style={{ left: '50%', width: '100vw', transform: 'translateX(-50%)' }}
+          className="pointer-events-none absolute inset-y-0 left-[calc(var(--page-gutter)*-1)] right-[calc(var(--page-gutter)*-1)] sm:-right-14 md:-right-16"
         >
-          <HeatwaveCanvas className="absolute inset-0" strength={0.9} />
+          <AmbientGlow className="absolute inset-0" />
         </div>
 
-        <div className="relative z-10 min-w-0 self-center pb-6 md:pb-14">
+        <div className="relative z-10 w-full min-w-0 pb-2 pt-4 md:max-w-[60%] md:pb-20 md:pt-0">
           <p className="font-mono text-[11px] tracking-index text-ink-muted">{HERO_COPY.eyebrow.toUpperCase()}</p>
 
           <h1 aria-label={CONTACT_INFO.name} className="mt-5">
-            <span className="block overflow-hidden pb-3 pr-4">
+            <span className="block overflow-hidden pb-3 pr-6">
               <motion.span className="block" {...rise(0.05)}>
                 <DepthText text="Shashwat" fontSize={HERO_SIZE} />
               </motion.span>
             </span>
-            <span className="block overflow-hidden pb-3 pr-4">
+            <span className="block overflow-hidden pb-3 pr-6">
               <motion.span className="block" {...rise(0.18)}>
                 <DepthText text="Tripathi" fontSize={HERO_SIZE} />
               </motion.span>
             </span>
           </h1>
 
-          <div className="mt-7 max-w-none">
-            <EncryptedText
-              key={ready ? 'ready' : 'waiting'}
-              text={HERO_COPY.role}
-              trigger={ready ? 'mount' : 'hover'}
-              startDelayMs={500}
-              nowrap
-              className="font-mono text-[12px] uppercase tracking-index text-ink"
-              encryptedClassName="text-ink-muted"
-            />
-            <p className="mt-4 max-w-[34rem] font-sans text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
-          </div>
+          <p className="mt-7 max-w-[34rem] font-sans text-lg leading-relaxed text-ink-secondary">{HERO_COPY.intro}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <MagneticWrap>
@@ -81,13 +78,35 @@ export function Home(): ReactElement {
             </MagneticWrap>
           </div>
 
-          <p className="mt-9 font-mono text-[10px] tracking-index tabular text-ink-muted">
-            MUMBAI · {clock}
-          </p>
+          <button
+            type="button"
+            onClick={cycleStatus}
+            data-cursor="link"
+            aria-label={'Live status: ' + activeFocus + '. Click to cycle current focus.'}
+            className="mt-9 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-left font-mono text-[11px] tracking-[0.06em] text-ink-muted transition-colors duration-200 hover:text-ink"
+          >
+            <span className="whitespace-nowrap tabular">Mumbai · {clock} IST</span>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex min-w-0 items-center overflow-hidden font-sans text-[12px] font-normal tracking-normal text-ink-secondary">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={statusIndex}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: MOTION.PAGE_REVEAL_EASE }}
+                  aria-live="polite"
+                  className="inline-block truncate"
+                >
+                  {activeFocus}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </button>
         </div>
 
-        <div className="relative z-10 flex w-full min-w-0 justify-end self-end">
-          <HeroPortrait className="w-full max-w-[560px]" />
+        <div className="relative z-[5] -mr-[var(--page-gutter)] flex w-[min(92vw,460px)] self-end sm:-mr-14 md:pointer-events-auto md:absolute md:bottom-0 md:-right-16 md:mr-0 md:w-[clamp(440px,46vw,680px)] lg:w-[clamp(500px,48vw,720px)]">
+          <HeroPortrait className="w-full" />
         </div>
       </section>
 
@@ -110,11 +129,9 @@ export function Home(): ReactElement {
           </div>
         </Reveal>
 
-        <Reveal className="mb-12">
+        <Reveal className="mb-10">
           <FlexCarousel className="h-[58vh] min-h-[380px] max-h-[580px] w-full" />
         </Reveal>
-
-        <HoverStrip />
 
         <Reveal className="mt-8">
           <TransitionLink to="/projects" className={BUTTON_OUTLINE}>

@@ -1,19 +1,55 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
 import { PageShell, Reveal, SectionLabel } from '../components/PageShell'
-import { BUTTON_OUTLINE, BUTTON_PRIMARY, ExternalLink, TransitionLink } from '../components/TransitionLink'
+import { BUTTON_OUTLINE, ExternalLink, TransitionLink } from '../components/TransitionLink'
 import { EditorialPortrait } from '../components/about/EditorialPortrait'
 import { StudioLanyard } from '../components/about/StudioLanyard'
-import { MagneticWrap } from '../components/ui/MagneticWrap'
 import { ABOUT_PROFILE, LEARNING_TRACKS, PORTRAIT_ASSETS } from '../data/portfolioData'
 import { usePointerFine } from '../hooks/usePointerFine'
+import { MOTION } from '../types/portfolio'
+import type { LearningTrack } from '../types/portfolio'
 
 const ALLOWED_FACTS = new Set(['based in', 'studying'])
 
+type TrackFilter = 'all' | 'github' | 'active'
+
+interface FilterOption {
+  id: TrackFilter
+  label: string
+}
+
+const TRACK_FILTERS: FilterOption[] = [
+  { id: 'all', label: 'All' },
+  { id: 'github', label: 'On GitHub' },
+  { id: 'active', label: 'Active topics' },
+]
+
+function matchesTrackFilter(track: LearningTrack, filter: TrackFilter): boolean {
+  if (filter === 'github') {
+    return track.repoUrl !== null
+  }
+  if (filter === 'active') {
+    return track.repoUrl === null
+  }
+  return true
+}
+
 export function About(): ReactElement {
   const pointerFine = usePointerFine()
+  const reduceMotion = useReducedMotion()
+  const [filter, setFilter] = useState<TrackFilter>('all')
+  const [expandedId, setExpandedId] = useState<string | null>(null)
+
   const visibleFacts = ABOUT_PROFILE.facts.filter((fact) =>
     ALLOWED_FACTS.has(fact.label.toLowerCase()),
   )
+  const visibleTracks = LEARNING_TRACKS.filter((track) => matchesTrackFilter(track, filter))
+
+  const toggleTrack = (id: string): void => {
+    setExpandedId((current) => (current === id ? null : id))
+  }
 
   return (
     <PageShell title="About — Shashwat Tripathi">
@@ -53,7 +89,9 @@ export function About(): ReactElement {
                 <p
                   key={index}
                   className={
-                    index === 0 ? 'text-[18px] font-medium leading-[1.6] text-ink md:text-[20px]' : undefined
+                    index === 0
+                      ? 'text-[18px] font-medium leading-[1.6] text-ink md:text-[20px]'
+                      : undefined
                   }
                 >
                   {paragraph}
@@ -89,46 +127,152 @@ export function About(): ReactElement {
                 What I am studying
               </h2>
             </div>
-            <span className="font-mono text-[11px] tracking-index text-ink-muted">
-              {String(LEARNING_TRACKS.length).padStart(2, '0')} ACTIVE TRACKS
-            </span>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <div
+                role="tablist"
+                aria-label="Filter learning tracks"
+                className="inline-flex items-center rounded-full border border-line-hairline bg-surface/60 p-1"
+              >
+                {TRACK_FILTERS.map((option) => {
+                  const active = filter === option.id
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      data-cursor="link"
+                      onClick={() => {
+                        setFilter(option.id)
+                        setExpandedId(null)
+                      }}
+                      className={
+                        'relative rounded-full px-3.5 py-1.5 font-sans text-[12px] font-medium tracking-[-0.01em] transition-colors ' +
+                        (active ? 'text-ink-inverted' : 'text-ink-secondary hover:text-ink')
+                      }
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="track-filter"
+                          transition={
+                            reduceMotion ? { duration: 0 } : { type: 'spring', ...MOTION.NAV_PILL_SPRING }
+                          }
+                          className="absolute inset-0 rounded-full bg-inverted"
+                        />
+                      )}
+                      <span className="relative z-[1]">{option.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <span className="font-mono text-[11px] tracking-index text-ink-muted tabular-nums">
+                {String(visibleTracks.length).padStart(2, '0')} OF{' '}
+                {String(LEARNING_TRACKS.length).padStart(2, '0')}
+              </span>
+            </div>
           </div>
         </Reveal>
 
         <div className="mt-8 grid border-l border-t border-line-hairline sm:grid-cols-2 lg:grid-cols-3">
-          {LEARNING_TRACKS.map((track, index) => (
-            <Reveal key={track.id} delay={(index % 3) * 0.05} className="h-full">
-              <article className="flex h-full flex-col justify-between border-b border-r border-line-hairline p-6 transition-colors hover:bg-surface/70 sm:p-7">
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-index text-ink-muted">
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <span>{track.language.toUpperCase()}</span>
-                  </div>
-                  <h3 className="mt-5 font-sans text-xl font-semibold tracking-[-0.02em] text-ink">
-                    {track.title}
-                  </h3>
-                  <p className="mt-2.5 font-sans text-[14px] leading-[1.65] text-ink-secondary">
-                    {track.note}
-                  </p>
-                </div>
+          {visibleTracks.map((track, index) => {
+            const isOpen = expandedId === track.id
+            const hasDetails = Boolean(track.detail || track.milestone)
+            return (
+              <motion.article
+                key={track.id}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.32,
+                  delay: reduceMotion ? 0 : (index % 3) * 0.04,
+                  ease: MOTION.PAGE_REVEAL_EASE,
+                }}
+                className={
+                  'flex h-full flex-col justify-between border-b border-r border-line-hairline transition-colors ' +
+                  (isOpen ? 'bg-surface/80' : 'hover:bg-surface/60')
+                }
+              >
+                <div className="flex h-full flex-col">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`track-detail-${track.id}`}
+                    data-cursor="link"
+                    onClick={() => toggleTrack(track.id)}
+                    className="flex w-full flex-1 flex-col justify-start p-6 text-left sm:p-7"
+                  >
+                    <div className="flex w-full items-center justify-between font-mono text-[10px] tracking-index text-ink-muted">
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <span className="inline-flex items-center gap-2">
+                        <span>{track.language.toUpperCase()}</span>
+                        {hasDetails && (
+                          <ChevronDown
+                            size={13}
+                            aria-hidden="true"
+                            className={
+                              'transition-transform duration-300 ' + (isOpen ? 'rotate-180 text-ink' : '')
+                            }
+                          />
+                        )}
+                      </span>
+                    </div>
 
-                {track.repoUrl ? (
-                  <div className="mt-7 pt-1">
-                    <ExternalLink
-                      href={track.repoUrl}
-                      className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
-                    >
-                      Notes on GitHub
-                    </ExternalLink>
-                  </div>
-                ) : (
-                  <p className="mt-7 pt-1 font-mono text-[10px] tracking-index text-ink-muted">
-                    IN NOTEBOOKS
-                  </p>
-                )}
-              </article>
-            </Reveal>
-          ))}
+                    <h3 className="mt-5 font-sans text-xl font-semibold tracking-[-0.02em] text-ink">
+                      {track.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-[14px] leading-[1.65] text-ink-secondary">
+                      {track.note}
+                    </p>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && hasDetails && (
+                      <motion.div
+                        id={`track-detail-${track.id}`}
+                        key="detail"
+                        initial={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.28,
+                          ease: MOTION.PAGE_REVEAL_EASE,
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-3 border-t border-line-hairline px-6 py-4 sm:px-7">
+                          {track.detail && (
+                            <p className="font-sans text-[13.5px] leading-[1.65] text-ink-secondary">
+                              {track.detail}
+                            </p>
+                          )}
+                          {track.milestone && (
+                            <p className="font-mono text-[10.5px] leading-[1.5] tracking-[0.04em] text-ink-muted">
+                              <span className="text-ink">CURRENT · </span>
+                              {track.milestone}
+                            </p>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {track.repoUrl && (
+                    <div className="mt-auto px-6 pb-6 pt-1 sm:px-7 sm:pb-7">
+                      <ExternalLink
+                        href={track.repoUrl}
+                        className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+                      >
+                        Notes on GitHub
+                      </ExternalLink>
+                    </div>
+                  )}
+                </div>
+              </motion.article>
+            )
+          })}
         </div>
       </section>
 
@@ -139,21 +283,14 @@ export function About(): ReactElement {
         <Reveal>
           <p className="font-mono text-[11px] tracking-index text-ink-muted">KEEP EXPLORING</p>
           <h2 className="mt-2.5 font-serif text-[clamp(1.9rem,4vw,3rem)] italic leading-tight text-ink">
-            Want to see what all that curiosity turns into?
+            Want to talk through an idea or swap notes?
           </h2>
         </Reveal>
 
         <Reveal delay={0.08} className="flex flex-wrap gap-3">
-          <MagneticWrap>
-            <TransitionLink to="/projects" className={BUTTON_PRIMARY} holdKey="about-projects">
-              Browse projects
-            </TransitionLink>
-          </MagneticWrap>
-          <MagneticWrap>
-            <TransitionLink to="/connect" className={BUTTON_OUTLINE} holdKey="about-connect">
-              Write a note
-            </TransitionLink>
-          </MagneticWrap>
+          <TransitionLink to="/connect" className={BUTTON_OUTLINE} holdKey="about-connect">
+            Write a note
+          </TransitionLink>
         </Reveal>
       </section>
 
